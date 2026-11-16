@@ -1689,7 +1689,7 @@ No single project-wide license is included in this repository. Third-party asset
 
 This is an independent educational project and is not affiliated with, endorsed by, or sponsored by Formula 1, the FIA, F1 TV, or any team. Formula 1, team and driver names, marks and logos belong to their respective owners. FastF1 data access may require an F1 TV subscription and is intended for personal, non-commercial use; do not redistribute exported timing data.
 
-**The Replay works better for the current 2026 season and beyond optimisation and improvement updates will be enforced in later versions**
+**The Replay works better for the current 2026 season and beyond, optimisation and improvement updates will be enforced in later versions**
 
 ## References
 
