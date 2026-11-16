@@ -112,16 +112,1545 @@ Choose an event with qualifying data and select the qualifying replay option. Th
 
 ## File Structure
 
+The repository contains 1,368 tracked files. Expand a folder to see its contents.
+
+**Root files**
+
 ```text
-assets/       UI, circuit, team, car and other visual assets
-data/         Curated event metadata and generated/processed data
-database/     Local PostgreSQL configuration and runtime data folders
-f1_replay/    Python package, tests, documentation and project configuration
-nea_docs/     NEA write-up materials
-README.md     Project overview and setup guide
+.gitignore
+Maths Function.md
+Maths Functions.pdf
+README.md
+page_1.png
+page_2.png
+page_3.png
+page_4.png
+page_5.png
+page_6.png
+page_7.png
 ```
 
-The `assets`, `data` and `database` folders are located beside `f1_replay`; keep this layout intact when configuring the project folder.
+<details>
+<summary><code>.vscode/</code> · 1 files</summary>
+
+```text
+.vscode/
+└── settings.json
+```
+
+</details>
+
+<details>
+<summary><code>assets/</code> · 1,007 files</summary>
+
+```text
+assets/
+├── cars/
+│   ├── 2026/
+│   │   ├── audi-r26.glb
+│   │   ├── cadillac-mac-26.glb
+│   │   ├── ferrari-sf-26.glb
+│   │   ├── manifest.json
+│   │   ├── mclaren-mcl40.glb
+│   │   ├── mercedes-w17.glb
+│   │   └── redbull-rb22.glb
+│   ├── 3d/
+│   │   ├── No Background/
+│   │   │   ├── Alpine A526.png
+│   │   │   ├── Aston Martin AMR26.png
+│   │   │   ├── Audi R26.png
+│   │   │   ├── Cadillac MAC-26.png
+│   │   │   ├── Ferrari SF-26.png
+│   │   │   ├── HAAS VF-26.png
+│   │   │   ├── Kick Sauber C45.png
+│   │   │   ├── McLaren MCL40.png
+│   │   │   ├── Mercedes-AMG F1 W17.png
+│   │   │   ├── Racing Bulls VCARB03.png
+│   │   │   ├── Red Bull RB22.png
+│   │   │   └── Williams FW48.png
+│   │   ├── Alpine A526.png
+│   │   ├── Aston Martin AMR26.png
+│   │   ├── Audi R26.png
+│   │   ├── Cadillac MAC-26.png
+│   │   ├── Ferrari SF-26.png
+│   │   ├── HAAS VF-26.png
+│   │   ├── McLaren MCL40 (testing).png
+│   │   ├── McLaren MCL40.png
+│   │   ├── Mercedes-AMG F1 W17.png
+│   │   ├── Racing Bulls VCARB03.png
+│   │   ├── Red Bull RB22.png
+│   │   └── Williams FW48.png
+│   ├── Alpine A526.png
+│   ├── Aston Martin AMR26.png
+│   ├── Audi R26.png
+│   ├── Cadillac MAC-26.png
+│   ├── Ferrari SF-26.png
+│   ├── HAAS VF-26.png
+│   ├── McLaren MCL40.png
+│   ├── Mercedes-AMG F1 W17.png
+│   ├── Racing Bulls VCARB03.png
+│   ├── Red Bull RB22.png
+│   └── Williams FW48.png
+├── data/
+│   └── f1 driver number data.csv
+├── drivers/
+│   └── 2026/
+│       ├── alpine/
+│       │   ├── franco colapinto - 43.avif
+│       │   ├── mascot.png
+│       │   └── pierre gasly - 10.avif
+│       ├── aston martin/
+│       │   ├── fernando alonso - 14.avif
+│       │   ├── lance stroll - 18.avif
+│       │   └── mascot.png
+│       ├── audi/
+│       │   ├── gabriel bortoleto - 5.avif
+│       │   ├── mascot.png
+│       │   └── nico hulkenberg - 27.avif
+│       ├── cadillac/
+│       │   ├── mascot.png
+│       │   ├── sergio perez - 11.avif
+│       │   └── valtteri bottas - 77.avif
+│       ├── ferrari/
+│       │   ├── charles leclerc - 16.avif
+│       │   ├── lewis hamilton - 44.avif
+│       │   └── mascot.png
+│       ├── haas/
+│       │   ├── esteban ocon - 31.avif
+│       │   └── oliver bearman - 87.avif
+│       ├── mclaren/
+│       │   ├── lando norris - 1.avif
+│       │   ├── mascot.png
+│       │   └── oscar piastri - 81.avif
+│       ├── mercedes/
+│       │   ├── george russell - 63.avif
+│       │   ├── kimi antonelli - 12.avif
+│       │   └── mascot.png
+│       ├── racing bulls/
+│       │   ├── arvid lindblad - 41.avif
+│       │   ├── liam lawson - 30.avif
+│       │   └── mascot.png
+│       ├── red bull racing/
+│       │   ├── isack hadjar  - 6.avif
+│       │   ├── liam lawson - 30.avif
+│       │   ├── mascot.png
+│       │   └── max verstappen - 3.avif
+│       └── williams/
+│           ├── alexander albon - 23.avif
+│           ├── carlos sainz - 55.avif
+│           └── mascot.png
+├── flags/
+│   ├── countries/
+│   │   ├── Abu Dhabi.svg
+│   │   ├── Argentina.svg
+│   │   ├── Australia.svg
+│   │   ├── Austria.svg
+│   │   ├── Azerbaijan.svg
+│   │   ├── Bahrain.svg
+│   │   ├── Belgium.svg
+│   │   ├── Brazil.svg
+│   │   ├── Canada.svg
+│   │   ├── China.svg
+│   │   ├── France.svg
+│   │   ├── Germany.svg
+│   │   ├── Hungary.svg
+│   │   ├── India.svg
+│   │   ├── Italy.svg
+│   │   ├── Japan.svg
+│   │   ├── Malaysia.svg
+│   │   ├── Mexico.svg
+│   │   ├── Monaco.svg
+│   │   ├── Morocco.svg
+│   │   ├── Netherlands.svg
+│   │   ├── Portugal.svg
+│   │   ├── Qatar.svg
+│   │   ├── Russia.svg
+│   │   ├── Singapore.svg
+│   │   ├── South Africa.svg
+│   │   ├── South Korea.svg
+│   │   ├── Spain.svg
+│   │   ├── Sweden.svg
+│   │   ├── Switzerland.svg
+│   │   ├── Turkey.svg
+│   │   ├── United Kingdom.svg
+│   │   └── United States.svg
+│   ├── checkered flag.png
+│   ├── flag.png
+│   ├── green flag.png
+│   ├── red flag.png
+│   └── yellow flag.png
+├── fonts/
+│   ├── Web Fonts/
+│   │   ├── 7a45cffcf1eee0797d566deb425ebaa9.eot
+│   │   ├── 7a45cffcf1eee0797d566deb425ebaa9.svg
+│   │   ├── 7a45cffcf1eee0797d566deb425ebaa9.ttf
+│   │   ├── 7a45cffcf1eee0797d566deb425ebaa9.woff
+│   │   ├── 7a45cffcf1eee0797d566deb425ebaa9.woff2
+│   │   └── Web Fonts Demo.html
+│   ├── Formula1 Display-Regular.ttf
+│   ├── gauge.ttf
+│   └── Position.ttf
+├── icons/
+│   ├── _original_f1/
+│   │   ├── arrow-left.png
+│   │   ├── arrow-right.png
+│   │   ├── bin.png
+│   │   ├── calendar.png
+│   │   ├── chevron-down.png
+│   │   ├── chevron-left.png
+│   │   ├── chevron-right.png
+│   │   ├── database.png
+│   │   ├── fast-backward.png
+│   │   ├── fast-forward.png
+│   │   ├── flag.png
+│   │   ├── folder-search.png
+│   │   ├── home.png
+│   │   ├── info.png
+│   │   ├── labs.png
+│   │   ├── log-out.png
+│   │   ├── pause.png
+│   │   ├── pit.png
+│   │   ├── play.png
+│   │   ├── random.png
+│   │   ├── recent.png
+│   │   ├── replay.png
+│   │   ├── search.png
+│   │   ├── settings.png
+│   │   ├── stopwatch.png
+│   │   ├── time.png
+│   │   └── trophy.png
+│   ├── arrow-left.png
+│   ├── arrow-right.png
+│   ├── bin.png
+│   ├── calendar.png
+│   ├── chevron-down.png
+│   ├── chevron-left.png
+│   ├── chevron-right.png
+│   ├── circle-user.png
+│   ├── database.png
+│   ├── fast-backward.png
+│   ├── fast-forward.png
+│   ├── flag.png
+│   ├── folder-search.png
+│   ├── home.png
+│   ├── info.png
+│   ├── labs.png
+│   ├── log-out.png
+│   ├── pause.png
+│   ├── pit.png
+│   ├── play.png
+│   ├── random.png
+│   ├── recent.png
+│   ├── replay.png
+│   ├── search.png
+│   ├── settings.png
+│   ├── stopwatch.png
+│   ├── time.png
+│   └── trophy.png
+├── loading/
+│   ├── failure/
+│   │   └── Failure image.png
+│   ├── startup/
+│   │   └── starting image.png
+│   ├── Loading Image.png
+│   ├── Loading Video.mp4
+│   └── Loading Video.optimized.mp4
+├── Logos/
+│   ├── Teams/
+│   │   ├── Alfa Romeo/
+│   │   │   ├── Alfa Romeo Logo.png
+│   │   │   └── Alfa Romeo Team Logo.png
+│   │   ├── Alpine/
+│   │   │   ├── Alpine logo.png
+│   │   │   ├── Alpine Team Logo.png
+│   │   │   └── alpine_logo_fixed_v2.png
+│   │   ├── Aston Martin/
+│   │   │   ├── Aston Martin Logo.png
+│   │   │   └── Aston Martin Team Logo.png
+│   │   ├── Audi/
+│   │   │   ├── Audi Logo.png
+│   │   │   └── Audi Team Logo.png
+│   │   ├── Cadillac/
+│   │   │   ├── Cadillac Logo.png
+│   │   │   └── Cadillac Team Logo.png
+│   │   ├── Ferrari/
+│   │   │   ├── Ferrari Logo.png
+│   │   │   └── Ferrari Team Logo.png
+│   │   ├── Haas/
+│   │   │   ├── Haas Logo.png
+│   │   │   └── Haas Team Logo.png
+│   │   ├── McLaren/
+│   │   │   ├── McLaren Logo.png
+│   │   │   └── McLaren Team Logo.png
+│   │   ├── Mercedes/
+│   │   │   ├── Mercedes Logo.png
+│   │   │   └── Mercedes Team Logo.png
+│   │   ├── Racing Bulls/
+│   │   │   ├── Racing Bulls Logo.png
+│   │   │   └── Racing Bulls Team Logo.png
+│   │   ├── Red Bull/
+│   │   │   ├── Red Bull Logo.png
+│   │   │   └── Red Bull Team Logo.png
+│   │   ├── Scuderia AlphaTauri/
+│   │   │   ├── Scuderia AlphaTauri Logo.png
+│   │   │   └── Scuderia AlphaTauri Team Logo.png
+│   │   ├── Stake/
+│   │   │   ├── Stake Logo.png
+│   │   │   └── Stake Team Logo.png
+│   │   └── Williams/
+│   │       ├── Williams Logo.png
+│   │       └── Williams Team Logo.png
+│   ├── F1 Replay Header.png
+│   ├── F1-Logo.ico
+│   ├── F1-Logo.png
+│   ├── F1-REPLAY-Logo-2.png
+│   ├── F1-REPLAY-Logo-White.png
+│   ├── F1-REPLAY-Logo.png
+│   ├── F1-Window-Icon.png
+│   └── Menu.png
+├── notification/
+│   ├── time penalty/
+│   │   ├── time penalty (+10).png
+│   │   └── time penalty (+5).png
+│   ├── incident.png
+│   ├── new race leader.png
+│   ├── retired out.png
+│   ├── safety car.png
+│   ├── track limits.png
+│   └── virtual safety car.png
+├── positions/
+│   ├── -.png
+│   ├── 1.png
+│   ├── 10.png
+│   ├── 11.png
+│   ├── 12.png
+│   ├── 13.png
+│   ├── 14.png
+│   ├── 15.png
+│   ├── 16.png
+│   ├── 17.png
+│   ├── 18.png
+│   ├── 19.png
+│   ├── 2.png
+│   ├── 20.png
+│   ├── 21.png
+│   ├── 22.png
+│   ├── 3.png
+│   ├── 4.png
+│   ├── 5.png
+│   ├── 6.png
+│   ├── 7.png
+│   ├── 8.png
+│   ├── 9.png
+│   ├── move_down.png
+│   └── moved_up.png
+├── race type images/
+│   ├── Full Race.png
+│   ├── Full Race.svg
+│   ├── Main Race.png
+│   ├── Main_Race_Only.svg
+│   ├── Qualifying.png
+│   ├── Qualifying_Race_Only.svg
+│   ├── Sprint Only.png
+│   └── Sprint_Only.svg
+├── status/
+│   ├── Fastest Lap - timeing_tower.png
+│   ├── fastest-lap-car-1.jpg
+│   ├── Flag - timing_tower.png
+│   ├── Flag Horizontal.png
+│   ├── Investigation - timeing_tower.png
+│   ├── Penalty- timeing_tower.png
+│   └── Pit - timeing_tower.png
+├── track condition/
+│   ├── air temp.png
+│   ├── humidity.png
+│   ├── track temp.png
+│   └── wind speed.png
+├── Tracks/
+│   ├── black/
+│   │   ├── adelaide-1.svg
+│   │   ├── aida-1.svg
+│   │   ├── ain-diab-1.svg
+│   │   ├── aintree-1.svg
+│   │   ├── anderstorp-1.svg
+│   │   ├── austin-1.svg
+│   │   ├── avus-1.svg
+│   │   ├── bahrain-1.svg
+│   │   ├── bahrain-2.svg
+│   │   ├── bahrain-3.svg
+│   │   ├── baku-1.svg
+│   │   ├── brands-hatch-1.svg
+│   │   ├── brands-hatch-2.svg
+│   │   ├── bremgarten-1.svg
+│   │   ├── buddh-1.svg
+│   │   ├── buenos-aires-1.svg
+│   │   ├── buenos-aires-2.svg
+│   │   ├── buenos-aires-3.svg
+│   │   ├── buenos-aires-4.svg
+│   │   ├── bugatti-1.svg
+│   │   ├── caesars-palace-1.svg
+│   │   ├── catalunya-1.svg
+│   │   ├── catalunya-2.svg
+│   │   ├── catalunya-3.svg
+│   │   ├── catalunya-4.svg
+│   │   ├── catalunya-5.svg
+│   │   ├── catalunya-6.svg
+│   │   ├── clermont-ferrand-1.svg
+│   │   ├── dallas-1.svg
+│   │   ├── detroit-1.svg
+│   │   ├── detroit-2.svg
+│   │   ├── dijon-1.svg
+│   │   ├── dijon-2.svg
+│   │   ├── donington-1.svg
+│   │   ├── east-london-1.svg
+│   │   ├── estoril-1.svg
+│   │   ├── estoril-2.svg
+│   │   ├── fuji-1.svg
+│   │   ├── fuji-2.svg
+│   │   ├── hockenheimring-1.svg
+│   │   ├── hockenheimring-2.svg
+│   │   ├── hockenheimring-3.svg
+│   │   ├── hockenheimring-4.svg
+│   │   ├── hungaroring-1.svg
+│   │   ├── hungaroring-2.svg
+│   │   ├── hungaroring-3.svg
+│   │   ├── imola-1.svg
+│   │   ├── imola-2.svg
+│   │   ├── imola-3.svg
+│   │   ├── indianapolis-1.svg
+│   │   ├── indianapolis-2.svg
+│   │   ├── interlagos-1.svg
+│   │   ├── interlagos-2.svg
+│   │   ├── istanbul-1.svg
+│   │   ├── jacarepagua-1.svg
+│   │   ├── jarama-1.svg
+│   │   ├── jarama-2.svg
+│   │   ├── jeddah-1.svg
+│   │   ├── jerez-1.svg
+│   │   ├── jerez-2.svg
+│   │   ├── kyalami-1.svg
+│   │   ├── kyalami-2.svg
+│   │   ├── las-vegas-1.svg
+│   │   ├── long-beach-1.svg
+│   │   ├── long-beach-2.svg
+│   │   ├── long-beach-3.svg
+│   │   ├── lusail-1.svg
+│   │   ├── madring-1.svg
+│   │   ├── magny-cours-1.svg
+│   │   ├── magny-cours-2.svg
+│   │   ├── magny-cours-3.svg
+│   │   ├── marina-bay-1.svg
+│   │   ├── marina-bay-2.svg
+│   │   ├── marina-bay-3.svg
+│   │   ├── marina-bay-4.svg
+│   │   ├── melbourne-1.svg
+│   │   ├── melbourne-2.svg
+│   │   ├── mexico-city-1.svg
+│   │   ├── mexico-city-2.svg
+│   │   ├── mexico-city-3.svg
+│   │   ├── miami-1.svg
+│   │   ├── monaco-1.svg
+│   │   ├── monaco-2.svg
+│   │   ├── monaco-3.svg
+│   │   ├── monaco-4.svg
+│   │   ├── monaco-5.svg
+│   │   ├── monaco-6.svg
+│   │   ├── monsanto-1.svg
+│   │   ├── mont-tremblant-1.svg
+│   │   ├── montjuic-1.svg
+│   │   ├── montreal-1.svg
+│   │   ├── montreal-2.svg
+│   │   ├── montreal-3.svg
+│   │   ├── montreal-4.svg
+│   │   ├── montreal-5.svg
+│   │   ├── montreal-6.svg
+│   │   ├── monza-1.svg
+│   │   ├── monza-2.svg
+│   │   ├── monza-3.svg
+│   │   ├── monza-4.svg
+│   │   ├── monza-5.svg
+│   │   ├── monza-6.svg
+│   │   ├── monza-7.svg
+│   │   ├── mosport-1.svg
+│   │   ├── mugello-1.svg
+│   │   ├── nivelles-1.svg
+│   │   ├── nurburgring-1.svg
+│   │   ├── nurburgring-2.svg
+│   │   ├── nurburgring-3.svg
+│   │   ├── nurburgring-4.svg
+│   │   ├── paul-ricard-1.svg
+│   │   ├── paul-ricard-2.svg
+│   │   ├── paul-ricard-3.svg
+│   │   ├── pedralbes-1.svg
+│   │   ├── pescara-1.svg
+│   │   ├── phoenix-1.svg
+│   │   ├── phoenix-2.svg
+│   │   ├── portimao-1.svg
+│   │   ├── porto-1.svg
+│   │   ├── reims-1.svg
+│   │   ├── reims-2.svg
+│   │   ├── riverside-1.svg
+│   │   ├── rouen-1.svg
+│   │   ├── rouen-2.svg
+│   │   ├── sebring-1.svg
+│   │   ├── sepang-1.svg
+│   │   ├── shanghai-1.svg
+│   │   ├── silverstone-1.svg
+│   │   ├── silverstone-2.svg
+│   │   ├── silverstone-3.svg
+│   │   ├── silverstone-4.svg
+│   │   ├── silverstone-5.svg
+│   │   ├── silverstone-6.svg
+│   │   ├── silverstone-7.svg
+│   │   ├── silverstone-8.svg
+│   │   ├── sochi-1.svg
+│   │   ├── spa-francorchamps-1.svg
+│   │   ├── spa-francorchamps-2.svg
+│   │   ├── spa-francorchamps-3.svg
+│   │   ├── spa-francorchamps-4.svg
+│   │   ├── spielberg-1.svg
+│   │   ├── spielberg-2.svg
+│   │   ├── spielberg-3.svg
+│   │   ├── suzuka-1.svg
+│   │   ├── suzuka-2.svg
+│   │   ├── valencia-1.svg
+│   │   ├── watkins-glen-1.svg
+│   │   ├── watkins-glen-2.svg
+│   │   ├── watkins-glen-3.svg
+│   │   ├── yas-marina-1.svg
+│   │   ├── yas-marina-2.svg
+│   │   ├── yeongam-1.svg
+│   │   ├── zandvoort-1.svg
+│   │   ├── zandvoort-2.svg
+│   │   ├── zandvoort-3.svg
+│   │   ├── zandvoort-4.svg
+│   │   ├── zandvoort-5.svg
+│   │   ├── zeltweg-1.svg
+│   │   ├── zolder-1.svg
+│   │   └── zolder-2.svg
+│   ├── black-outline/
+│   │   ├── adelaide-1.svg
+│   │   ├── aida-1.svg
+│   │   ├── ain-diab-1.svg
+│   │   ├── aintree-1.svg
+│   │   ├── anderstorp-1.svg
+│   │   ├── austin-1.svg
+│   │   ├── avus-1.svg
+│   │   ├── bahrain-1.svg
+│   │   ├── bahrain-2.svg
+│   │   ├── bahrain-3.svg
+│   │   ├── baku-1.svg
+│   │   ├── brands-hatch-1.svg
+│   │   ├── brands-hatch-2.svg
+│   │   ├── bremgarten-1.svg
+│   │   ├── buddh-1.svg
+│   │   ├── buenos-aires-1.svg
+│   │   ├── buenos-aires-2.svg
+│   │   ├── buenos-aires-3.svg
+│   │   ├── buenos-aires-4.svg
+│   │   ├── bugatti-1.svg
+│   │   ├── caesars-palace-1.svg
+│   │   ├── catalunya-1.svg
+│   │   ├── catalunya-2.svg
+│   │   ├── catalunya-3.svg
+│   │   ├── catalunya-4.svg
+│   │   ├── catalunya-5.svg
+│   │   ├── catalunya-6.svg
+│   │   ├── clermont-ferrand-1.svg
+│   │   ├── dallas-1.svg
+│   │   ├── detroit-1.svg
+│   │   ├── detroit-2.svg
+│   │   ├── dijon-1.svg
+│   │   ├── dijon-2.svg
+│   │   ├── donington-1.svg
+│   │   ├── east-london-1.svg
+│   │   ├── estoril-1.svg
+│   │   ├── estoril-2.svg
+│   │   ├── fuji-1.svg
+│   │   ├── fuji-2.svg
+│   │   ├── hockenheimring-1.svg
+│   │   ├── hockenheimring-2.svg
+│   │   ├── hockenheimring-3.svg
+│   │   ├── hockenheimring-4.svg
+│   │   ├── hungaroring-1.svg
+│   │   ├── hungaroring-2.svg
+│   │   ├── hungaroring-3.svg
+│   │   ├── imola-1.svg
+│   │   ├── imola-2.svg
+│   │   ├── imola-3.svg
+│   │   ├── indianapolis-1.svg
+│   │   ├── indianapolis-2.svg
+│   │   ├── interlagos-1.svg
+│   │   ├── interlagos-2.svg
+│   │   ├── istanbul-1.svg
+│   │   ├── jacarepagua-1.svg
+│   │   ├── jarama-1.svg
+│   │   ├── jarama-2.svg
+│   │   ├── jeddah-1.svg
+│   │   ├── jerez-1.svg
+│   │   ├── jerez-2.svg
+│   │   ├── kyalami-1.svg
+│   │   ├── kyalami-2.svg
+│   │   ├── las-vegas-1.svg
+│   │   ├── long-beach-1.svg
+│   │   ├── long-beach-2.svg
+│   │   ├── long-beach-3.svg
+│   │   ├── lusail-1.svg
+│   │   ├── madring-1.svg
+│   │   ├── magny-cours-1.svg
+│   │   ├── magny-cours-2.svg
+│   │   ├── magny-cours-3.svg
+│   │   ├── marina-bay-1.svg
+│   │   ├── marina-bay-2.svg
+│   │   ├── marina-bay-3.svg
+│   │   ├── marina-bay-4.svg
+│   │   ├── melbourne-1.svg
+│   │   ├── melbourne-2.svg
+│   │   ├── mexico-city-1.svg
+│   │   ├── mexico-city-2.svg
+│   │   ├── mexico-city-3.svg
+│   │   ├── miami-1.svg
+│   │   ├── monaco-1.svg
+│   │   ├── monaco-2.svg
+│   │   ├── monaco-3.svg
+│   │   ├── monaco-4.svg
+│   │   ├── monaco-5.svg
+│   │   ├── monaco-6.svg
+│   │   ├── monsanto-1.svg
+│   │   ├── mont-tremblant-1.svg
+│   │   ├── montjuic-1.svg
+│   │   ├── montreal-1.svg
+│   │   ├── montreal-2.svg
+│   │   ├── montreal-3.svg
+│   │   ├── montreal-4.svg
+│   │   ├── montreal-5.svg
+│   │   ├── montreal-6.svg
+│   │   ├── monza-1.svg
+│   │   ├── monza-2.svg
+│   │   ├── monza-3.svg
+│   │   ├── monza-4.svg
+│   │   ├── monza-5.svg
+│   │   ├── monza-6.svg
+│   │   ├── monza-7.svg
+│   │   ├── mosport-1.svg
+│   │   ├── mugello-1.svg
+│   │   ├── nivelles-1.svg
+│   │   ├── nurburgring-1.svg
+│   │   ├── nurburgring-2.svg
+│   │   ├── nurburgring-3.svg
+│   │   ├── nurburgring-4.svg
+│   │   ├── paul-ricard-1.svg
+│   │   ├── paul-ricard-2.svg
+│   │   ├── paul-ricard-3.svg
+│   │   ├── pedralbes-1.svg
+│   │   ├── pescara-1.svg
+│   │   ├── phoenix-1.svg
+│   │   ├── phoenix-2.svg
+│   │   ├── portimao-1.svg
+│   │   ├── porto-1.svg
+│   │   ├── reims-1.svg
+│   │   ├── reims-2.svg
+│   │   ├── riverside-1.svg
+│   │   ├── rouen-1.svg
+│   │   ├── rouen-2.svg
+│   │   ├── sebring-1.svg
+│   │   ├── sepang-1.svg
+│   │   ├── shanghai-1.svg
+│   │   ├── silverstone-1.svg
+│   │   ├── silverstone-2.svg
+│   │   ├── silverstone-3.svg
+│   │   ├── silverstone-4.svg
+│   │   ├── silverstone-5.svg
+│   │   ├── silverstone-6.svg
+│   │   ├── silverstone-7.svg
+│   │   ├── silverstone-8.svg
+│   │   ├── sochi-1.svg
+│   │   ├── spa-francorchamps-1.svg
+│   │   ├── spa-francorchamps-2.svg
+│   │   ├── spa-francorchamps-3.svg
+│   │   ├── spa-francorchamps-4.svg
+│   │   ├── spielberg-1.svg
+│   │   ├── spielberg-2.svg
+│   │   ├── spielberg-3.svg
+│   │   ├── suzuka-1.svg
+│   │   ├── suzuka-2.svg
+│   │   ├── valencia-1.svg
+│   │   ├── watkins-glen-1.svg
+│   │   ├── watkins-glen-2.svg
+│   │   ├── watkins-glen-3.svg
+│   │   ├── yas-marina-1.svg
+│   │   ├── yas-marina-2.svg
+│   │   ├── yeongam-1.svg
+│   │   ├── zandvoort-1.svg
+│   │   ├── zandvoort-2.svg
+│   │   ├── zandvoort-3.svg
+│   │   ├── zandvoort-4.svg
+│   │   ├── zandvoort-5.svg
+│   │   ├── zeltweg-1.svg
+│   │   ├── zolder-1.svg
+│   │   └── zolder-2.svg
+│   ├── Cards - small/
+│   │   ├── Bahrain.svg
+│   │   ├── Baku.svg
+│   │   ├── Barcelona.svg
+│   │   ├── Budapest.svg
+│   │   ├── Hockenheim.svg
+│   │   ├── Kuala Lumpur.svg
+│   │   ├── Le Castellet.svg
+│   │   ├── Magny-Cours.svg
+│   │   ├── Melbourne.svg
+│   │   ├── Mexico City.svg
+│   │   ├── Monte Carlo.svg
+│   │   ├── Montreal.svg
+│   │   ├── Monza.svg
+│   │   ├── Sao Paulo.svg
+│   │   ├── Silverstone.svg
+│   │   ├── Spielberg.svg
+│   │   ├── Suzuka.svg
+│   │   └── Yas Marina.svg
+│   ├── Cards - UI/
+│   │   ├── Track Image 1.png
+│   │   ├── Track Image 10.png
+│   │   ├── Track Image 11.png
+│   │   ├── Track Image 12.png
+│   │   ├── Track Image 2.png
+│   │   ├── Track Image 3.png
+│   │   ├── Track Image 4.png
+│   │   ├── Track Image 5.png
+│   │   ├── Track Image 6.png
+│   │   ├── Track Image 7.png
+│   │   ├── Track Image 8.png
+│   │   └── Track Image 9.png
+│   ├── detailed/
+│   │   ├── Austin.avif
+│   │   ├── Bahrain.avif
+│   │   ├── Baku.avif
+│   │   ├── Budapest.avif
+│   │   ├── Canada_Circuit.avif
+│   │   ├── Catalunya.avif
+│   │   ├── Imola.avif
+│   │   ├── Las Vegas.avif
+│   │   ├── Las Vegas.webp
+│   │   ├── Lusail.avif
+│   │   ├── Marina Bay.avif
+│   │   ├── Melborne.avif
+│   │   ├── Mexico.avif
+│   │   ├── miami.avif
+│   │   ├── miami.webp
+│   │   ├── monaco.webp
+│   │   ├── Montreal.avif
+│   │   ├── Monza.avif
+│   │   ├── Sao Paulo.avif
+│   │   ├── Saudi.avif
+│   │   ├── Shanghai.avif
+│   │   ├── Silverstone.avif
+│   │   ├── Spa.avif
+│   │   ├── Spielberg.avif
+│   │   ├── Suzuka.avif
+│   │   ├── Yas Island.avif
+│   │   └── Zandvoort.avif
+│   ├── white/
+│   │   ├── adelaide-1.svg
+│   │   ├── aida-1.svg
+│   │   ├── ain-diab-1.svg
+│   │   ├── aintree-1.svg
+│   │   ├── anderstorp-1.svg
+│   │   ├── austin-1.svg
+│   │   ├── avus-1.svg
+│   │   ├── bahrain-1.svg
+│   │   ├── bahrain-2.svg
+│   │   ├── bahrain-3.svg
+│   │   ├── baku-1.svg
+│   │   ├── brands-hatch-1.svg
+│   │   ├── brands-hatch-2.svg
+│   │   ├── bremgarten-1.svg
+│   │   ├── buddh-1.svg
+│   │   ├── buenos-aires-1.svg
+│   │   ├── buenos-aires-2.svg
+│   │   ├── buenos-aires-3.svg
+│   │   ├── buenos-aires-4.svg
+│   │   ├── bugatti-1.svg
+│   │   ├── caesars-palace-1.svg
+│   │   ├── catalunya-1.svg
+│   │   ├── catalunya-2.svg
+│   │   ├── catalunya-3.svg
+│   │   ├── catalunya-4.svg
+│   │   ├── catalunya-5.svg
+│   │   ├── catalunya-6.svg
+│   │   ├── clermont-ferrand-1.svg
+│   │   ├── dallas-1.svg
+│   │   ├── detroit-1.svg
+│   │   ├── detroit-2.svg
+│   │   ├── dijon-1.svg
+│   │   ├── dijon-2.svg
+│   │   ├── donington-1.svg
+│   │   ├── east-london-1.svg
+│   │   ├── estoril-1.svg
+│   │   ├── estoril-2.svg
+│   │   ├── fuji-1.svg
+│   │   ├── fuji-2.svg
+│   │   ├── hockenheimring-1.svg
+│   │   ├── hockenheimring-2.svg
+│   │   ├── hockenheimring-3.svg
+│   │   ├── hockenheimring-4.svg
+│   │   ├── hungaroring-1.svg
+│   │   ├── hungaroring-2.svg
+│   │   ├── hungaroring-3.svg
+│   │   ├── imola-1.svg
+│   │   ├── imola-2.svg
+│   │   ├── imola-3.svg
+│   │   ├── indianapolis-1.svg
+│   │   ├── indianapolis-2.svg
+│   │   ├── interlagos-1.svg
+│   │   ├── interlagos-2.svg
+│   │   ├── istanbul-1.svg
+│   │   ├── jacarepagua-1.svg
+│   │   ├── jarama-1.svg
+│   │   ├── jarama-2.svg
+│   │   ├── jeddah-1.svg
+│   │   ├── jerez-1.svg
+│   │   ├── jerez-2.svg
+│   │   ├── kyalami-1.svg
+│   │   ├── kyalami-2.svg
+│   │   ├── las-vegas-1.svg
+│   │   ├── long-beach-1.svg
+│   │   ├── long-beach-2.svg
+│   │   ├── long-beach-3.svg
+│   │   ├── lusail-1.svg
+│   │   ├── madring-1.svg
+│   │   ├── magny-cours-1.svg
+│   │   ├── magny-cours-2.svg
+│   │   ├── magny-cours-3.svg
+│   │   ├── marina-bay-1.svg
+│   │   ├── marina-bay-2.svg
+│   │   ├── marina-bay-3.svg
+│   │   ├── marina-bay-4.svg
+│   │   ├── melbourne-1.svg
+│   │   ├── melbourne-2.svg
+│   │   ├── mexico-city-1.svg
+│   │   ├── mexico-city-2.svg
+│   │   ├── mexico-city-3.svg
+│   │   ├── miami-1.svg
+│   │   ├── monaco-1.svg
+│   │   ├── monaco-2.svg
+│   │   ├── monaco-3.svg
+│   │   ├── monaco-4.svg
+│   │   ├── monaco-5.svg
+│   │   ├── monaco-6.svg
+│   │   ├── monsanto-1.svg
+│   │   ├── mont-tremblant-1.svg
+│   │   ├── montjuic-1.svg
+│   │   ├── montreal-1.svg
+│   │   ├── montreal-2.svg
+│   │   ├── montreal-3.svg
+│   │   ├── montreal-4.svg
+│   │   ├── montreal-5.svg
+│   │   ├── montreal-6.svg
+│   │   ├── monza-1.svg
+│   │   ├── monza-2.svg
+│   │   ├── monza-3.svg
+│   │   ├── monza-4.svg
+│   │   ├── monza-5.svg
+│   │   ├── monza-6.svg
+│   │   ├── monza-7.svg
+│   │   ├── mosport-1.svg
+│   │   ├── mugello-1.svg
+│   │   ├── nivelles-1.svg
+│   │   ├── nurburgring-1.svg
+│   │   ├── nurburgring-2.svg
+│   │   ├── nurburgring-3.svg
+│   │   ├── nurburgring-4.svg
+│   │   ├── paul-ricard-1.svg
+│   │   ├── paul-ricard-2.svg
+│   │   ├── paul-ricard-3.svg
+│   │   ├── pedralbes-1.svg
+│   │   ├── pescara-1.svg
+│   │   ├── phoenix-1.svg
+│   │   ├── phoenix-2.svg
+│   │   ├── portimao-1.svg
+│   │   ├── porto-1.svg
+│   │   ├── reims-1.svg
+│   │   ├── reims-2.svg
+│   │   ├── riverside-1.svg
+│   │   ├── rouen-1.svg
+│   │   ├── rouen-2.svg
+│   │   ├── sebring-1.svg
+│   │   ├── sepang-1.svg
+│   │   ├── shanghai-1.svg
+│   │   ├── silverstone-1.svg
+│   │   ├── silverstone-2.svg
+│   │   ├── silverstone-3.svg
+│   │   ├── silverstone-4.svg
+│   │   ├── silverstone-5.svg
+│   │   ├── silverstone-6.svg
+│   │   ├── silverstone-7.svg
+│   │   ├── silverstone-8.svg
+│   │   ├── sochi-1.svg
+│   │   ├── spa-francorchamps-1.svg
+│   │   ├── spa-francorchamps-2.svg
+│   │   ├── spa-francorchamps-3.svg
+│   │   ├── spa-francorchamps-4.svg
+│   │   ├── spielberg-1.svg
+│   │   ├── spielberg-2.svg
+│   │   ├── spielberg-3.svg
+│   │   ├── suzuka-1.svg
+│   │   ├── suzuka-2.svg
+│   │   ├── valencia-1.svg
+│   │   ├── watkins-glen-1.svg
+│   │   ├── watkins-glen-2.svg
+│   │   ├── watkins-glen-3.svg
+│   │   ├── yas-marina-1.svg
+│   │   ├── yas-marina-2.svg
+│   │   ├── yeongam-1.svg
+│   │   ├── zandvoort-1.svg
+│   │   ├── zandvoort-2.svg
+│   │   ├── zandvoort-3.svg
+│   │   ├── zandvoort-4.svg
+│   │   ├── zandvoort-5.svg
+│   │   ├── zeltweg-1.svg
+│   │   ├── zolder-1.svg
+│   │   └── zolder-2.svg
+│   ├── white-outline/
+│   │   ├── adelaide-1.svg
+│   │   ├── aida-1.svg
+│   │   ├── ain-diab-1.svg
+│   │   ├── aintree-1.svg
+│   │   ├── anderstorp-1.svg
+│   │   ├── austin-1.svg
+│   │   ├── avus-1.svg
+│   │   ├── bahrain-1.svg
+│   │   ├── bahrain-2.svg
+│   │   ├── bahrain-3.svg
+│   │   ├── baku-1.svg
+│   │   ├── brands-hatch-1.svg
+│   │   ├── brands-hatch-2.svg
+│   │   ├── bremgarten-1.svg
+│   │   ├── buddh-1.svg
+│   │   ├── buenos-aires-1.svg
+│   │   ├── buenos-aires-2.svg
+│   │   ├── buenos-aires-3.svg
+│   │   ├── buenos-aires-4.svg
+│   │   ├── bugatti-1.svg
+│   │   ├── caesars-palace-1.svg
+│   │   ├── catalunya-1.svg
+│   │   ├── catalunya-2.svg
+│   │   ├── catalunya-3.svg
+│   │   ├── catalunya-4.svg
+│   │   ├── catalunya-5.svg
+│   │   ├── catalunya-6.svg
+│   │   ├── clermont-ferrand-1.svg
+│   │   ├── dallas-1.svg
+│   │   ├── detroit-1.svg
+│   │   ├── detroit-2.svg
+│   │   ├── dijon-1.svg
+│   │   ├── dijon-2.svg
+│   │   ├── donington-1.svg
+│   │   ├── east-london-1.svg
+│   │   ├── estoril-1.svg
+│   │   ├── estoril-2.svg
+│   │   ├── fuji-1.svg
+│   │   ├── fuji-2.svg
+│   │   ├── hockenheimring-1.svg
+│   │   ├── hockenheimring-2.svg
+│   │   ├── hockenheimring-3.svg
+│   │   ├── hockenheimring-4.svg
+│   │   ├── hungaroring-1.svg
+│   │   ├── hungaroring-2.svg
+│   │   ├── hungaroring-3.svg
+│   │   ├── imola-1.svg
+│   │   ├── imola-2.svg
+│   │   ├── imola-3.svg
+│   │   ├── indianapolis-1.svg
+│   │   ├── indianapolis-2.svg
+│   │   ├── interlagos-1.svg
+│   │   ├── interlagos-2.svg
+│   │   ├── istanbul-1.svg
+│   │   ├── jacarepagua-1.svg
+│   │   ├── jarama-1.svg
+│   │   ├── jarama-2.svg
+│   │   ├── jeddah-1.svg
+│   │   ├── jerez-1.svg
+│   │   ├── jerez-2.svg
+│   │   ├── kyalami-1.svg
+│   │   ├── kyalami-2.svg
+│   │   ├── las-vegas-1.svg
+│   │   ├── long-beach-1.svg
+│   │   ├── long-beach-2.svg
+│   │   ├── long-beach-3.svg
+│   │   ├── lusail-1.svg
+│   │   ├── madring-1.svg
+│   │   ├── magny-cours-1.svg
+│   │   ├── magny-cours-2.svg
+│   │   ├── magny-cours-3.svg
+│   │   ├── marina-bay-1.svg
+│   │   ├── marina-bay-2.svg
+│   │   ├── marina-bay-3.svg
+│   │   ├── marina-bay-4.svg
+│   │   ├── melbourne-1.svg
+│   │   ├── melbourne-2.svg
+│   │   ├── mexico-city-1.svg
+│   │   ├── mexico-city-2.svg
+│   │   ├── mexico-city-3.svg
+│   │   ├── miami-1.svg
+│   │   ├── monaco-1.svg
+│   │   ├── monaco-2.svg
+│   │   ├── monaco-3.svg
+│   │   ├── monaco-4.svg
+│   │   ├── monaco-5.svg
+│   │   ├── monaco-6.svg
+│   │   ├── monsanto-1.svg
+│   │   ├── mont-tremblant-1.svg
+│   │   ├── montjuic-1.svg
+│   │   ├── montreal-1.svg
+│   │   ├── montreal-2.svg
+│   │   ├── montreal-3.svg
+│   │   ├── montreal-4.svg
+│   │   ├── montreal-5.svg
+│   │   ├── montreal-6.svg
+│   │   ├── monza-1.svg
+│   │   ├── monza-2.svg
+│   │   ├── monza-3.svg
+│   │   ├── monza-4.svg
+│   │   ├── monza-5.svg
+│   │   ├── monza-6.svg
+│   │   ├── monza-7.svg
+│   │   ├── mosport-1.svg
+│   │   ├── mugello-1.svg
+│   │   ├── nivelles-1.svg
+│   │   ├── nurburgring-1.svg
+│   │   ├── nurburgring-2.svg
+│   │   ├── nurburgring-3.svg
+│   │   ├── nurburgring-4.svg
+│   │   ├── paul-ricard-1.svg
+│   │   ├── paul-ricard-2.svg
+│   │   ├── paul-ricard-3.svg
+│   │   ├── pedralbes-1.svg
+│   │   ├── pescara-1.svg
+│   │   ├── phoenix-1.svg
+│   │   ├── phoenix-2.svg
+│   │   ├── portimao-1.svg
+│   │   ├── porto-1.svg
+│   │   ├── reims-1.svg
+│   │   ├── reims-2.svg
+│   │   ├── riverside-1.svg
+│   │   ├── rouen-1.svg
+│   │   ├── rouen-2.svg
+│   │   ├── sebring-1.svg
+│   │   ├── sepang-1.svg
+│   │   ├── shanghai-1.svg
+│   │   ├── silverstone-1.svg
+│   │   ├── silverstone-2.svg
+│   │   ├── silverstone-3.svg
+│   │   ├── silverstone-4.svg
+│   │   ├── silverstone-5.svg
+│   │   ├── silverstone-6.svg
+│   │   ├── silverstone-7.svg
+│   │   ├── silverstone-8.svg
+│   │   ├── sochi-1.svg
+│   │   ├── spa-francorchamps-1.svg
+│   │   ├── spa-francorchamps-2.svg
+│   │   ├── spa-francorchamps-3.svg
+│   │   ├── spa-francorchamps-4.svg
+│   │   ├── spielberg-1.svg
+│   │   ├── spielberg-2.svg
+│   │   ├── spielberg-3.svg
+│   │   ├── suzuka-1.svg
+│   │   ├── suzuka-2.svg
+│   │   ├── valencia-1.svg
+│   │   ├── watkins-glen-1.svg
+│   │   ├── watkins-glen-2.svg
+│   │   ├── watkins-glen-3.svg
+│   │   ├── yas-marina-1.svg
+│   │   ├── yas-marina-2.svg
+│   │   ├── yeongam-1.svg
+│   │   ├── zandvoort-1.svg
+│   │   ├── zandvoort-2.svg
+│   │   ├── zandvoort-3.svg
+│   │   ├── zandvoort-4.svg
+│   │   ├── zandvoort-5.svg
+│   │   ├── zeltweg-1.svg
+│   │   ├── zolder-1.svg
+│   │   └── zolder-2.svg
+│   ├── F1_CIRCUITS_LICENCE.txt
+│   ├── ref image.png
+│   └── TRACK_LAYOUT_SEASONS.md
+├── trophy/
+│   ├── 1st.png
+│   ├── 2nd.png
+│   └── 3rd.png
+├── tyres/
+│   ├── tyre life/
+│   │   ├── full wet/
+│   │   │   ├── FL - full wet.png
+│   │   │   ├── FR - full wet.png
+│   │   │   ├── RL - full wet.png
+│   │   │   └── RR - full wet.png
+│   │   ├── hard/
+│   │   │   ├── FL - hard.png
+│   │   │   ├── FR - hard.png
+│   │   │   ├── RL - hard.png
+│   │   │   └── RR - hard.png
+│   │   ├── intermediate/
+│   │   │   ├── FL - intermediate.png
+│   │   │   ├── FR - intermediate.png
+│   │   │   ├── RL - intermediate.png
+│   │   │   └── RR - intermediate.png
+│   │   ├── medium/
+│   │   │   ├── FL - medium.png
+│   │   │   ├── FR - medium.png
+│   │   │   ├── RL - medium.png
+│   │   │   └── RR - medium.png
+│   │   └── soft/
+│   │       ├── FL - soft.png
+│   │       ├── FR - soft.png
+│   │       ├── RL - soft.png
+│   │       └── RR - soft.png
+│   ├── full wet.png
+│   ├── hard.png
+│   ├── intermediate.png
+│   ├── medium.png
+│   └── soft.png
+├── videos/
+│   ├── Background.mp4
+│   ├── main_menu_1080p.mp4
+│   └── main_menu_background.mp4
+├── wallpapers/
+│   └── 1.png
+├── background.png
+├── Main Menu.png
+└── README.md
+```
+
+</details>
+
+<details>
+<summary><code>data/</code> · 13 files</summary>
+
+```text
+data/
+├── fixtures/
+│   ├── invalid/
+│   │   ├── invalid_empty_driver.f1r
+│   │   ├── invalid_lap_number.f1r
+│   │   ├── invalid_negative_speed.f1r
+│   │   ├── invalid_negative_timestamp.f1r
+│   │   ├── invalid_out_of_bounds.f1r
+│   │   ├── invalid_race_position.f1r
+│   │   ├── invalid_unordered_timestamp.f1r
+│   │   ├── missing_mandatory.f1r
+│   │   ├── truncated.f1r
+│   │   └── wrong_extension.json
+│   └── valid/
+│       └── silverstone_replay.f1r
+├── handmade/
+│   └── track data.json
+└── README.md
+```
+
+</details>
+
+<details>
+<summary><code>database/</code> · 10 files</summary>
+
+```text
+database/
+├── cache/
+│   └── catalogue/
+│       ├── 2018.json
+│       ├── 2019.json
+│       ├── 2020.json
+│       ├── 2021.json
+│       ├── 2022.json
+│       ├── 2023.json
+│       ├── 2024.json
+│       ├── 2025.json
+│       └── 2026.json
+└── README.md
+```
+
+</details>
+
+<details>
+<summary><code>f1_replay/</code> · 287 files</summary>
+
+```text
+f1_replay/
+├── .vscode/
+│   └── settings.json
+├── artifacts/
+│   └── car-preview/
+│       ├── all-cars.jpg
+│       ├── audi-r26.png
+│       ├── bias.png
+│       ├── cadillac-mac-26.png
+│       ├── driver-view.png
+│       ├── ferrari-sf-26.png
+│       ├── mclaren-mcl40.png
+│       ├── mercedes-w17.png
+│       ├── redbull-rb22.png
+│       ├── wheel-animation-frame.png
+│       └── wheel-animation.gif
+├── docs/
+│   ├── ACKNOWLEDGEMENTS.md
+│   └── COMPONENTS.md
+├── schemas/
+│   └── f1r.schema.json
+├── src/
+│   └── f1_replay/
+│       ├── analysis/
+│       │   └── __init__.py
+│       ├── database/
+│       │   ├── migrations/
+│       │   │   ├── 001_replay_store.sql
+│       │   │   ├── 002_query_indexes.sql
+│       │   │   ├── 003_allow_simultaneous_weather.sql
+│       │   │   ├── 004_session_contract.sql
+│       │   │   ├── 005_corrections_history.sql
+│       │   │   ├── 006_save_attempts.sql
+│       │   │   └── __init__.py
+│       │   ├── __init__.py
+│       │   ├── cli.py
+│       │   ├── config.py
+│       │   ├── connection.py
+│       │   ├── corrections.py
+│       │   ├── history.py
+│       │   ├── management.py
+│       │   ├── migration_runner.py
+│       │   ├── payload_contract.py
+│       │   ├── query_repository.py
+│       │   ├── replay_repository.py
+│       │   ├── save_attempts.py
+│       │   ├── schema.py
+│       │   └── setup.py
+│       ├── errors/
+│       │   ├── __init__.py
+│       │   ├── database.py
+│       │   └── f1r_errors.py
+│       ├── export/
+│       │   ├── __init__.py
+│       │   ├── f1r_export.py
+│       │   └── track_json.py
+│       ├── importers/
+│       │   ├── __init__.py
+│       │   ├── circuit_geometry.py
+│       │   ├── database_first_replay_loader.py
+│       │   ├── f1r_importer.py
+│       │   ├── fastf1_access.py
+│       │   ├── race_catalog.py
+│       │   ├── race_details.py
+│       │   ├── race_timing.py
+│       │   ├── replay_session_cache.py
+│       │   ├── replay_session_composer.py
+│       │   ├── replay_session_loader.py
+│       │   ├── request_replay_loader.py
+│       │   └── saved_race_catalog.py
+│       ├── models/
+│       │   ├── __init__.py
+│       │   ├── circuit.py
+│       │   ├── driver.py
+│       │   ├── driver_view.py
+│       │   ├── generated_track_sample.py
+│       │   ├── race.py
+│       │   ├── race_entry.py
+│       │   ├── race_event.py
+│       │   ├── race_timing.py
+│       │   ├── replay_completion.py
+│       │   ├── replay_loading.py
+│       │   ├── replay_page.py
+│       │   ├── replay_sample.py
+│       │   ├── replay_session.py
+│       │   ├── replay_state.py
+│       │   ├── sector_timing.py
+│       │   ├── session_identity.py
+│       │   ├── track_control_point.py
+│       │   └── weather_condition.py
+│       ├── replay/
+│       │   ├── completion/
+│       │   │   ├── __init__.py
+│       │   │   └── result_builder.py
+│       │   ├── sectors/
+│       │   │   ├── __init__.py
+│       │   │   └── live_sector_timing.py
+│       │   ├── __init__.py
+│       │   ├── cache_security.py
+│       │   ├── commit_gate.py
+│       │   ├── driver_focus_controller.py
+│       │   ├── driver_status_manager.py
+│       │   ├── driver_view_adapter.py
+│       │   ├── load_controller.py
+│       │   ├── loading_words.py
+│       │   ├── page_controller.py
+│       │   ├── race_flag_presentation.py
+│       │   ├── race_state_timeline.py
+│       │   ├── result_artifact.py
+│       │   ├── session_planner.py
+│       │   ├── start_positions.py
+│       │   └── timing_tower_position_changes.py
+│       ├── services/
+│       │   └── catalogue_service.py
+│       ├── timing/
+│       │   ├── __init__.py
+│       │   ├── data_source.py
+│       │   ├── demo_timing_source.py
+│       │   ├── driver_lifecycle.py
+│       │   ├── driver_numbers.py
+│       │   ├── gap_calculation.py
+│       │   ├── interval_calculation.py
+│       │   └── race_timing.py
+│       ├── tools/
+│       │   ├── __init__.py
+│       │   └── timing_tower_preview.py
+│       ├── track/
+│       │   ├── __init__.py
+│       │   ├── boundary_builder.py
+│       │   ├── catmull_rom.py
+│       │   ├── circuit_geometry.py
+│       │   ├── distance_calculator.py
+│       │   ├── track_generator.py
+│       │   └── vector_math.py
+│       ├── ui/
+│       │   ├── components/
+│       │   │   ├── driver_view/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── car_renderer.py
+│       │   │   │   ├── car_stage.py
+│       │   │   │   ├── last_lap_card.py
+│       │   │   │   ├── primitives.py
+│       │   │   │   ├── replay_footer.py
+│       │   │   │   ├── rival_panel.py
+│       │   │   │   ├── sector_times_card.py
+│       │   │   │   ├── session_details.py
+│       │   │   │   ├── session_rail.py
+│       │   │   │   ├── speed_card.py
+│       │   │   │   ├── telemetry_rail.py
+│       │   │   │   ├── trend_graph.py
+│       │   │   │   ├── tyre_compound_card.py
+│       │   │   │   ├── tyre_life_panel.py
+│       │   │   │   ├── weather_panel.py
+│       │   │   │   └── wheel_animation.py
+│       │   │   ├── race_replay/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── circuit_renderer.py
+│       │   │   │   ├── controls.py
+│       │   │   │   ├── driver_marker_callout.py
+│       │   │   │   ├── qualifying_timeline.py
+│       │   │   │   ├── qualifying_timing_tower.py
+│       │   │   │   ├── race_timing_tower.py
+│       │   │   │   ├── sector_progress_pills.py
+│       │   │   │   ├── selected_driver_summary.py
+│       │   │   │   ├── session_information.py
+│       │   │   │   ├── sprint_timing_tower.py
+│       │   │   │   ├── timing_tower.py
+│       │   │   │   ├── timing_tower_driver_badge.py
+│       │   │   │   ├── timing_tower_mode.py
+│       │   │   │   ├── timing_tower_position_marker.py
+│       │   │   │   ├── timing_tower_race_status.py
+│       │   │   │   └── track_viewport.py
+│       │   │   ├── replay_pause/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── hero.py
+│       │   │   │   └── menu.py
+│       │   │   ├── replay_results/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── classification_table.py
+│       │   │   │   ├── completion_scene.py
+│       │   │   │   ├── header.py
+│       │   │   │   ├── image_cache.py
+│       │   │   │   ├── podium.py
+│       │   │   │   ├── result_actions.py
+│       │   │   │   ├── result_statistics.py
+│       │   │   │   └── trophy_layer.py
+│       │   │   ├── __init__.py
+│       │   │   ├── back_button.py
+│       │   │   ├── button.py
+│       │   │   ├── shared_replay_controls.py
+│       │   │   └── video_background.py
+│       │   ├── screens/
+│       │   │   ├── database_popups/
+│       │   │   │   ├── __init__.py
+│       │   │   │   ├── delete_popup.py
+│       │   │   │   └── rebuild_popup.py
+│       │   │   ├── __init__.py
+│       │   │   ├── database_management.py
+│       │   │   ├── driver_view.py
+│       │   │   ├── main_menu.py
+│       │   │   ├── race_details.py
+│       │   │   ├── race_replay.py
+│       │   │   ├── random_race.py
+│       │   │   ├── recent_sessions.py
+│       │   │   ├── replay_loading.py
+│       │   │   ├── replay_pause.py
+│       │   │   ├── replay_ready.py
+│       │   │   ├── replay_results.py
+│       │   │   ├── replay_save_popup.py
+│       │   │   ├── replay_transition.py
+│       │   │   ├── settings.py
+│       │   │   ├── start_menu.py
+│       │   │   └── start_race_popup.py
+│       │   ├── __init__.py
+│       │   ├── app.py
+│       │   ├── app_settings.py
+│       │   ├── assets.py
+│       │   ├── car_models.py
+│       │   ├── country_flags.py
+│       │   ├── race_details_data.py
+│       │   ├── replay_driver_transition.py
+│       │   ├── replay_pause_context.py
+│       │   ├── replay_theme.py
+│       │   ├── svg_images.py
+│       │   ├── track_layouts.py
+│       │   └── window_config.py
+│       ├── validation/
+│       │   ├── __init__.py
+│       │   ├── race_data_validator.py
+│       │   ├── track_data_validator.py
+│       │   └── validation_result.py
+│       ├── __init__.py
+│       ├── __main__.py
+│       └── temp_test_catmull_rom.py
+├── tests/
+│   ├── fixtures/
+│   │   └── f1r/
+│   │       └── valid_silverstone.f1r
+│   ├── integration/
+│   │   └── test_postgresql_replay_round_trip.py
+│   ├── unit/
+│   │   ├── test_app_settings.py
+│   │   ├── test_back_button.py
+│   │   ├── test_boundary_builder.py
+│   │   ├── test_button.py
+│   │   ├── test_car_stage.py
+│   │   ├── test_catmull_rom.py
+│   │   ├── test_circuit_geometry.py
+│   │   ├── test_commit_gate.py
+│   │   ├── test_country_flags.py
+│   │   ├── test_database_config.py
+│   │   ├── test_database_connection.py
+│   │   ├── test_database_management_panel.py
+│   │   ├── test_database_migrations.py
+│   │   ├── test_database_partial_loader.py
+│   │   ├── test_database_schema.py
+│   │   ├── test_distance_calculator.py
+│   │   ├── test_driver_focus_controller.py
+│   │   ├── test_driver_lifecycle.py
+│   │   ├── test_driver_metric_cards.py
+│   │   ├── test_driver_numbers.py
+│   │   ├── test_driver_trend_graph.py
+│   │   ├── test_driver_view.py
+│   │   ├── test_driver_view_adapter.py
+│   │   ├── test_f1r_format.py
+│   │   ├── test_fastf1_access.py
+│   │   ├── test_live_sector_timing.py
+│   │   ├── test_loading_words.py
+│   │   ├── test_main_menu.py
+│   │   ├── test_p1_race_states.py
+│   │   ├── test_race_catalog.py
+│   │   ├── test_race_data_validator.py
+│   │   ├── test_race_details.py
+│   │   ├── test_race_details_importer.py
+│   │   ├── test_race_replay_screen.py
+│   │   ├── test_race_timing_p1.py
+│   │   ├── test_random_metadata.py
+│   │   ├── test_recent_sessions_ui.py
+│   │   ├── test_replay_app_handoff.py
+│   │   ├── test_replay_completion.py
+│   │   ├── test_replay_controls.py
+│   │   ├── test_replay_driver_transition.py
+│   │   ├── test_replay_load_controller.py
+│   │   ├── test_replay_loading_screen.py
+│   │   ├── test_replay_page_controller.py
+│   │   ├── test_replay_pause_screen.py
+│   │   ├── test_replay_repository_session.py
+│   │   ├── test_replay_request_boundary.py
+│   │   ├── test_replay_session_cache.py
+│   │   ├── test_replay_session_loader.py
+│   │   ├── test_replay_session_models.py
+│   │   ├── test_replay_session_planner.py
+│   │   ├── test_result_artifact.py
+│   │   ├── test_saved_replay_timezone.py
+│   │   ├── test_sector_presentations.py
+│   │   ├── test_selected_driver_summary.py
+│   │   ├── test_session_information.py
+│   │   ├── test_settings_screen.py
+│   │   ├── test_start_menu.py
+│   │   ├── test_start_menu_sections.py
+│   │   ├── test_start_race_popup.py
+│   │   ├── test_timing_calculations.py
+│   │   ├── test_timing_tower.py
+│   │   ├── test_timing_tower_preview.py
+│   │   ├── test_track_data_validator.py
+│   │   ├── test_track_generator.py
+│   │   ├── test_track_json_export.py
+│   │   ├── test_track_layouts.py
+│   │   ├── test_track_viewport.py
+│   │   ├── test_vector_math.py
+│   │   ├── test_video_background.py
+│   │   └── test_wheel_animation.py
+│   └── README.md
+├── .env.example
+├── .gitignore
+├── export_british_gp.py
+├── export_full.py
+├── F1_REPLAY_EXPORT_CAPABILITIES.md
+├── F1_REPLAY_LOADING_PIPELINE.md
+├── F1_REPLAY_SYSTEM_ANALYSIS.md
+├── pyproject.toml
+├── README.md
+└── requirements.txt
+```
+
+</details>
+
+<details>
+<summary><code>nea_docs/</code> · 39 files</summary>
+
+```text
+nea_docs/
+└── writeup/
+    └── current/
+        ├── extracted_images/
+        │   ├── contact-sheet-1.jpg
+        │   ├── contact-sheet-2.jpg
+        │   ├── contact-sheet-3.jpg
+        │   ├── image1.png
+        │   ├── image10.png
+        │   ├── image11.png
+        │   ├── image12.png
+        │   ├── image13.png
+        │   ├── image14.png
+        │   ├── image15.png
+        │   ├── image16.png
+        │   ├── image17.png
+        │   ├── image18.png
+        │   ├── image19.png
+        │   ├── image2.jpeg
+        │   ├── image20.png
+        │   ├── image21.png
+        │   ├── image22.png
+        │   ├── image23.png
+        │   ├── image24.png
+        │   ├── image25.png
+        │   ├── image26.png
+        │   ├── image27.png
+        │   ├── image28.png
+        │   ├── image29.png
+        │   ├── image3.png
+        │   ├── image30.png
+        │   ├── image31.png
+        │   ├── image32.png
+        │   ├── image33.png
+        │   ├── image4.png
+        │   ├── image5.png
+        │   ├── image6.png
+        │   ├── image7.png
+        │   ├── image8.png
+        │   ├── image9.png
+        │   ├── index.html
+        │   └── manifest.json
+        └── 14348_7571-C_0000_WriteUp_Kobbie_Addai_Korsah.docx
+```
+
+</details>
 
 ## Building Custom Telemetry Windows
 
