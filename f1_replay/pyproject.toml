@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "f1-replay"
+version = "0.1.0"
+description = "Formula 1 race replay and analysis application"
+requires-python = ">=3.12"
+dependencies = [
+    "fastf1>=3.9.2,<4",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.10",
+    "pillow>=12.0",
+    "psycopg[binary]>=3.2,<4",
+    "pygame-ce",
+    "moderngl>=5.12,<6",
+    "trimesh>=4.12,<5",
+]
+
+[project.scripts]
+f1-replay-timing-tower = "f1_replay.tools.timing_tower_preview:main"
+f1-replay-db = "f1_replay.database.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"f1_replay.database.migrations" = ["*.sql"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

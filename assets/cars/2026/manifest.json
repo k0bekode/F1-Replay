@@ -1,0 +1,42 @@
+{
+  "season": 2026,
+  "source": "User-supplied models, copied unchanged on 2026-10-27",
+  "models": [
+    {
+      "file": "audi-r26.glb",
+      "source": "D:\\Users\\Kobbie\\Downloads\\2026-audi-r26\\source\\f1_2026_r26.glb",
+      "bytes": 41885212,
+      "sha256": "f57c0c95f0d0a683dcfc7ab05730ca1c6aa3c648df3e9d14c472b107ad2d926b"
+    },
+    {
+      "file": "cadillac-mac-26.glb",
+      "source": "D:\\Users\\Kobbie\\Downloads\\2026-cadillac-mac-26\\source\\f1_2026_mac26.glb",
+      "bytes": 41598564,
+      "sha256": "53ac923f13fc53571b7086c7941da335ce85703751fda14ed75605abb3c923b9"
+    },
+    {
+      "file": "ferrari-sf-26.glb",
+      "source": "D:\\Users\\Kobbie\\Downloads\\2026-ferrari-sf-26\\source\\f1_2026_sf26.glb",
+      "bytes": 39220288,
+      "sha256": "ed671317baa51cc334573d466779c10be8fc0cd9a20521944ac68daec17131d4"
+    },
+    {
+      "file": "mclaren-mcl40.glb",
+      "source": "D:\\Users\\Kobbie\\Downloads\\2026-mclaren-mcl40\\source\\f1_2026_mcl40.glb",
+      "bytes": 37085912,
+      "sha256": "f11dbe2b17373763b21a34f5ff58f58f5f4a091bb7af23500d5ff2286b00c3c5"
+    },
+    {
+      "file": "mercedes-w17.glb",
+      "source": "D:\\Users\\Kobbie\\Downloads\\2026-mercedes-w17\\source\\f1_2026_w17.glb",
+      "bytes": 40091884,
+      "sha256": "1d274f08d532e60826a7de5a93ccef7ddabe0b3377cca243679adb46e841a8d8"
+    },
+    {
+      "file": "redbull-rb22.glb",
+      "source": "D:\\Users\\Kobbie\\Downloads\\2026-redbull-rb22\\source\\untitled.glb",
+      "bytes": 37516152,
+      "sha256": "16eee6365ce3d77d4e69e5c60a596cbb39b2517461842df9e1fbc3e529f9c71d"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "format_version": "f1r.v1",
+  "race_metadata": {
+    "race_name": "British Grand Prix",
+    "season": 2026,
+    "round_number": 12
+  },
+  "circuit": {
+    "circuit_id": "silverstone",
+    "circuit_name": "Silverstone",
+    "country": "United Kingdom",
+    "min_x": 0.0,
+    "max_x": 500.0,
+    "min_y": 0.0,
+    "max_y": 500.0,
+    "default_track_width": 12.0
+  },
+  "drivers": [
+    {
+      "driver_id": "VER",
+      "driver_code": "VER"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "v0",
+      "driver_id": "VER",
+      "lap_number": 1,
+      "replay_timestamp": 0.0,
+      "x_coordinate": 100.0,
+      "y_coordinate": 200.0,
+      "speed_kmh": 100.0,
+      "race_position": 1
+    },
+    {
+      "sample_id": "v2",
+      "driver_id": "VER",
+      "lap_number": 1,
+      "replay_timestamp": 2.0,
+      "x_coordinate": 120.0,
+      "y_coordinate": 220.0,
+      "speed_kmh": 120.0,
+      "race_position": 1
+    },
+    {
+      "sample_id": "v1",
+      "driver_id": "VER",
+      "lap_number": 1,
+      "replay_timestamp": 1.0,
+      "x_coordinate": 110.0,
+      "y_coordinate": 210.0,
+      "speed_kmh": 110.0,
+      "race_position": 1
+    }
+  ]
+}

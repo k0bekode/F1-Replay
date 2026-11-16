@@ -1,0 +1,41 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.tmp_pg_integration_*/
+
+# Local virtual environments
+.venv/
+venv/
+
+# FastF1/download caches
+.fastf1-cache/
+fastf1_cache/
+
+# Word and temporary files
+~$*.docx
+~WRL*.tmp
+*.tmp
+
+# Local database runtime files
+database/connection.json
+database/backups/
+database/sqlite/*.db-journal
+database/sqlite/*.db-wal
+database/sqlite/*.db-shm
+*.pgpass
+*.dump
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Generated evidence can be large; keep deliberate final evidence manually.
+data/generated/exports/
+data/generated/replay_logs/
+evidence/logs/test_runs/
+
+# Downloaded provider cache and Windows folder metadata
+/database/cache/fastf1/
+desktop.ini

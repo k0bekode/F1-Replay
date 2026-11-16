@@ -1,0 +1,123 @@
+{
+  "format_version": "f1r.v1",
+  "race_metadata": {
+    "race_id": "2026_12_race",
+    "race_name": "British Grand Prix",
+    "season": 2026,
+    "round_number": 12,
+    "session_type": "race",
+    "scheduled_start": "2026-07-05T14:00:00+00:00",
+    "duration_seconds": 2.0,
+    "lap_count": 52
+  },
+  "circuit": {
+    "circuit_id": "silverstone",
+    "circuit_name": "Silverstone",
+    "country": "United Kingdom",
+    "min_x": 0.0,
+    "max_x": 500.0,
+    "min_y": 0.0,
+    "max_y": 500.0,
+    "default_track_width": 12.0
+  },
+  "drivers": [
+    {
+      "driver_id": "VER",
+      "driver_code": "VER",
+      "driver_name": "Max Verstappen",
+      "team": "Red Bull Racing",
+      "team_colour": "3671C6",
+      "driver_number": "1",
+      "grid_position": 1
+    },
+    {
+      "driver_id": "HAM",
+      "driver_code": "HAM",
+      "driver_name": "Lewis Hamilton",
+      "team": "Ferrari",
+      "team_colour": "E80020",
+      "driver_number": "44",
+      "grid_position": 2
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "VER_0",
+      "driver_id": "VER",
+      "driver_code": "VER",
+      "lap_number": 1,
+      "replay_timestamp": 0.0,
+      "x_coordinate": 100.0,
+      "y_coordinate": 200.0,
+      "speed_kmh": 0.0,
+      "race_position": 1,
+      "lap_time": null,
+      "sector_time": null
+    },
+    {
+      "sample_id": "HAM_0",
+      "driver_id": "HAM",
+      "driver_code": "HAM",
+      "lap_number": 1,
+      "replay_timestamp": 0.0,
+      "x_coordinate": 95.0,
+      "y_coordinate": 195.0,
+      "speed_kmh": 0.0,
+      "race_position": 2,
+      "lap_time": null,
+      "sector_time": null
+    },
+    {
+      "sample_id": "VER_1",
+      "driver_id": "VER",
+      "driver_code": "VER",
+      "lap_number": 1,
+      "replay_timestamp": 1.0,
+      "x_coordinate": 110.0,
+      "y_coordinate": 210.0,
+      "speed_kmh": 150.0,
+      "race_position": 1,
+      "lap_time": null,
+      "sector_time": null
+    },
+    {
+      "sample_id": "HAM_1",
+      "driver_id": "HAM",
+      "driver_code": "HAM",
+      "lap_number": 1,
+      "replay_timestamp": 1.0,
+      "x_coordinate": 105.0,
+      "y_coordinate": 205.0,
+      "speed_kmh": 148.0,
+      "race_position": 2,
+      "lap_time": null,
+      "sector_time": null
+    },
+    {
+      "sample_id": "VER_2",
+      "driver_id": "VER",
+      "driver_code": "VER",
+      "lap_number": 1,
+      "replay_timestamp": 2.0,
+      "x_coordinate": 120.0,
+      "y_coordinate": 220.0,
+      "speed_kmh": 200.0,
+      "race_position": 1,
+      "lap_time": null,
+      "sector_time": null
+    },
+    {
+      "sample_id": "HAM_2",
+      "driver_id": "HAM",
+      "driver_code": "HAM",
+      "lap_number": 1,
+      "replay_timestamp": 2.0,
+      "x_coordinate": 118.0,
+      "y_coordinate": 218.0,
+      "speed_kmh": 202.0,
+      "race_position": 2,
+      "lap_time": null,
+      "sector_time": null
+    }
+  ]
+}

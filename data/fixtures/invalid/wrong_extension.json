@@ -1,0 +1,4 @@
+{
+  "format_version": "f1r.v1",
+  "comment": "This file is intentionally named with .json to test wrong extension rejection"
+}

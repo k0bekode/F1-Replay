@@ -1,0 +1,227 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "F1 Replay (.f1r) Specification",
+  "description": "Schema definition for custom .f1r race replay files in the F1 Replay system.",
+  "type": "object",
+  "required": [
+    "format_version",
+    "race_metadata",
+    "circuit",
+    "drivers",
+    "samples"
+  ],
+  "properties": {
+    "format_version": {
+      "type": "string",
+      "enum": ["f1r.v1"],
+      "description": "Format version identifier. Must be 'f1r.v1'."
+    },
+    "race_metadata": {
+      "type": "object",
+      "description": "Event and session identity metadata.",
+      "required": ["race_name", "season", "round_number"],
+      "properties": {
+        "race_id": {
+          "type": "string",
+          "description": "Unique identifier for this race session."
+        },
+        "race_name": {
+          "type": "string",
+          "description": "Official name of the Grand Prix or event."
+        },
+        "season": {
+          "type": "integer",
+          "minimum": 1950,
+          "description": "Championship season year."
+        },
+        "round_number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Round number within the championship season."
+        },
+        "session_type": {
+          "type": "string",
+          "enum": ["race", "qualifying", "sprint"],
+          "description": "Type of competitive session."
+        },
+        "scheduled_start": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "Scheduled start time in ISO 8601 format."
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total duration of the session in seconds."
+        },
+        "lap_count": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Total planned lap count for the session."
+        }
+      }
+    },
+    "circuit": {
+      "type": "object",
+      "description": "Circuit identity and coordinate boundaries.",
+      "required": [
+        "circuit_id",
+        "circuit_name",
+        "country",
+        "min_x",
+        "max_x",
+        "min_y",
+        "max_y",
+        "default_track_width"
+      ],
+      "properties": {
+        "circuit_id": {
+          "type": "string",
+          "description": "Unique identifier for the circuit."
+        },
+        "circuit_name": {
+          "type": "string",
+          "description": "Name of the circuit (e.g. Silverstone, Zandvoort)."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country where the circuit is located."
+        },
+        "min_x": {
+          "type": "number",
+          "description": "Minimum X boundary coordinate."
+        },
+        "max_x": {
+          "type": "number",
+          "description": "Maximum X boundary coordinate."
+        },
+        "min_y": {
+          "type": "number",
+          "description": "Minimum Y boundary coordinate."
+        },
+        "max_y": {
+          "type": "number",
+          "description": "Maximum Y boundary coordinate."
+        },
+        "default_track_width": {
+          "type": "number",
+          "minimum": 0.1,
+          "description": "Default track width in coordinate units."
+        }
+      }
+    },
+    "drivers": {
+      "type": "array",
+      "description": "Participating drivers in this session.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["driver_id", "driver_code"],
+        "properties": {
+          "driver_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique driver ID. Rule 1.2.1: must not be empty."
+          },
+          "driver_code": {
+            "type": "string",
+            "minLength": 1,
+            "description": "3-letter driver code (e.g. VER, HAM, NOR)."
+          },
+          "driver_name": {
+            "type": "string",
+            "description": "Full name of the driver."
+          },
+          "team": {
+            "type": "string",
+            "description": "Constructor / team name."
+          },
+          "team_colour": {
+            "type": ["string", "null"],
+            "description": "Hex colour code for the team."
+          },
+          "driver_number": {
+            "type": "string",
+            "description": "Driver's racing number."
+          },
+          "grid_position": {
+            "type": ["integer", "null"],
+            "minimum": 1,
+            "description": "Starting grid position."
+          }
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "description": "Ordered telemetry samples for drivers in this session.",
+      "items": {
+        "type": "object",
+        "required": [
+          "driver_id",
+          "lap_number",
+          "replay_timestamp",
+          "x_coordinate",
+          "y_coordinate",
+          "speed_kmh",
+          "race_position"
+        ],
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "description": "Unique identifier for this telemetry sample."
+          },
+          "race_entry_id": {
+            "type": "string",
+            "description": "Race entry foreign identifier."
+          },
+          "driver_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Driver ID. Rule 1.2.1: must not be empty."
+          },
+          "driver_code": {
+            "type": "string",
+            "description": "Driver code matching driver identity."
+          },
+          "lap_number": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Lap number. Rule 1.2.2: integer >= 1."
+          },
+          "replay_timestamp": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Timestamp in seconds. Rule 1.2.3: number >= 0."
+          },
+          "x_coordinate": {
+            "type": "number",
+            "description": "X coordinate in circuit space. Rule 1.2.5: within circuit bounds."
+          },
+          "y_coordinate": {
+            "type": "number",
+            "description": "Y coordinate in circuit space. Rule 1.2.5: within circuit bounds."
+          },
+          "speed_kmh": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Speed in km/h. Rule 1.2.6: number >= 0."
+          },
+          "race_position": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Race position. Rule 1.2.7: integer from 1 to driver count."
+          },
+          "lap_time": {
+            "type": ["number", "null"],
+            "description": "Lap completion time in seconds, if available."
+          },
+          "sector_time": {
+            "type": ["number", "null"],
+            "description": "Sector completion time in seconds, if available."
+          }
+        }
+      }
+    }
+  }
+}
