@@ -226,7 +226,7 @@ class MainMenuScreen:
         centre_x = surface.get_width() // 2
         version_size = max(12, round(16 * scale))
         version_font = self._get_font(version_size)
-        version = version_font.render("v1.0.0", True, (115, 118, 124))
+        version = version_font.render("v2.0.3", True, (115, 118, 124))
         surface.blit(
             version,
             version.get_rect(
