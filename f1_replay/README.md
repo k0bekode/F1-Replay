@@ -1,6 +1,6 @@
 # Running F1 Replay
 
-F1 Replay prepares recorded Formula 1 sessions and displays a controllable replay with timing, driver information and circuit geometry. It can reuse sessions saved in PostgreSQL. This is the current application overview, checked against the source on 28 September 2026.
+F1 Replay prepares recorded Formula 1 sessions and displays a controllable replay with timing, driver information and circuit geometry. It can reuse sessions saved in PostgreSQL. Updated 16 November 2026.
 
 ## Run the existing installation
 
@@ -12,7 +12,11 @@ $env:PYTHONPATH = Join-Path (Get-Location) 'src'
 & '.\.venv\Scripts\python.exe' -m f1_replay
 ```
 
-In the application's database settings, keep the project folder set to `D:\Users\Kobbie\Documents\Education\Computer Science NEA`. The archive at `D:\CS NEA` is not the runtime project folder.
+In the application's database settings, keep the project folder set to the folder that contains `f1_replay`, `assets`, `data` and `database`.
+
+## Sign in to F1 (needed to download new races)
+
+FastF1 3.9 needs an F1 account with an F1 TV subscription. In the app open Settings, then Account, and choose Sign in. A browser opens and you log in on F1's own page; the app never sees your password. Settings shows the account name, plan and when the sign-in expires. It lasts about four days, then you sign in again. Races already saved in PostgreSQL open without signing in.
 
 ## Interactive cars in Driver View
 
@@ -69,7 +73,7 @@ Use `doctor` first. `bootstrap` is a separate initial setup operation and is not
 & '.\.venv\Scripts\python.exe' -m pytest -q
 ```
 
-The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. The ordinary test command does not prove a complete live provider download has succeeded.
+The suite has 826 tests. The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. A full run takes around four minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
 
 ## Install on another machine
 
@@ -77,11 +81,14 @@ Use Python 3.12 or newer, create a new environment in this folder and install th
 
 ```powershell
 python -m venv .venv
-& '.\.venv\Scripts\python.exe' -m pip install -e . pytest
+& '.\.venv\Scripts\python.exe' -m pip install -e ".[dev]"
 ```
 
-Supply the sibling `assets` and `data` folders as well as the source. Configure PostgreSQL for that machine if saved replay features are required. Do not copy a local password-containing configuration into a shared submission.
+The `assets` and `data` folders sit next to this one and are not stored in the Git repository (they are large). Copy them beside `f1_replay`, giving this layout: `assets`, `data`, `database`, `f1_replay`. Configure PostgreSQL for that machine if saved replay features are required. Do not copy a local password-containing configuration into a shared submission.
 
 ## Documentation
 
-See [components](docs/COMPONENTS.md) for the current module responsibilities and known incomplete areas, and [acknowledgements](docs/ACKNOWLEDGEMENTS.md) for preserved provenance. The detailed study guide is outside this review folder at `D:\CS NEA\code_understanding\README.md`.
+- [Components](docs/COMPONENTS.md): module responsibilities, UI screens, F1 sign-in and known limits.
+- [Acknowledgements](docs/ACKNOWLEDGEMENTS.md): sources, licences and assistance.
+- [System analysis](F1_REPLAY_SYSTEM_ANALYSIS.md), [loading pipeline](F1_REPLAY_LOADING_PIPELINE.md) and [export capabilities](F1_REPLAY_EXPORT_CAPABILITIES.md): how the data flows.
+- [Tests](tests/README.md): how to run and filter the tests.

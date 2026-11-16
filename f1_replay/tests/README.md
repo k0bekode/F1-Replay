@@ -1,6 +1,6 @@
 # F1 Replay Tests
 
-This directory contains the automated test suite for the F1 Replay application. The tests are written using `pytest`.
+This directory contains the automated test suite for the F1 Replay application. The tests are written using `pytest` (826 at last count, including the F1 sign-in helpers and the Settings Account section).
 
 ## Directory Structure
 - `unit/`: Contains isolated unit tests for individual components, algorithms, and UI screens.
@@ -13,7 +13,7 @@ This directory contains the automated test suite for the F1 Replay application. 
 
 To run the tests, you should use your terminal (Command Prompt, PowerShell, or the terminal inside VS Code).
 
-### 1. Run All Tests
+### 1. Run All Tests (about four minutes)
 To run every test in the project, navigate to the `f1_replay` folder and run:
 ```bash
 pytest

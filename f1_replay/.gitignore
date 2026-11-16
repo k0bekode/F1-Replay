@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets and local config (never commit)
+.env
+connection.json
+*.key
+f1auth_token.json
+
+# Runtime output
+artifacts/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+desktop.ini
+Thumbs.db

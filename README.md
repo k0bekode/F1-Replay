@@ -1,14 +1,12 @@
 # F1 Replay review folder
 
-This folder contains the current replay application, its tests, shared runtime resources and current write-up. It was reorganised on 28 September 2026. Earlier prototypes, backups, supporting references and development notes are preserved in `D:\CS NEA`, using their original relative paths.
+This folder contains the current replay application, its tests, shared runtime resources and current write-up. Updated 16 November 2026. Earlier prototypes, backups and development notes are kept in an archive outside this folder.
 
 ## Start here
 
-- [Run and check the application](<D:/Users/Kobbie/Documents/Education/Computer Science NEA/f1_replay/README.md>)
-- [Current components and their responsibilities](<D:/Users/Kobbie/Documents/Education/Computer Science NEA/f1_replay/docs/COMPONENTS.md>)
-- [Source and assistance acknowledgements](<D:/Users/Kobbie/Documents/Education/Computer Science NEA/f1_replay/docs/ACKNOWLEDGEMENTS.md>)
-- [Detailed revision and code-understanding guides](<D:/CS NEA/code_understanding/README.md>)
-- [What moved and how the result was checked](<D:/CS NEA/CLEANUP_REPORT.md>)
+- [Run and check the application](f1_replay/README.md)
+- [Current components and their responsibilities](f1_replay/docs/COMPONENTS.md)
+- [Source and assistance acknowledgements](f1_replay/docs/ACKNOWLEDGEMENTS.md)
 
 ## What remains
 

@@ -59,7 +59,7 @@ def load(self, plan, progress=None)
 ### Step-by-Step
 
 1. **Check cache first** (lines 60-76)
-   - `self._cache.enable()` - enables FastF1 cache directory
+   - `self._cache.enable()` - configures the FastF1 cache directory (`fastf1_access.configure_cache`)
    - `cached = self._cache.load(plan)` - loads prepared pickle if exists
    - If cached found and compatible → return early after progress stages
 
@@ -147,7 +147,7 @@ for code in sorted(source_keys):
 
 1. **FastF1 Disk Cache** (`ReplaySessionCache`)
    - Directory: `%APPDATA%\F1Replay\cache\fastf1\` (Windows)
-   - Enabled via `fastf1.Cache.enable_cache(path)`
+   - Configured via `fastf1.Cache.configure(cache_dir=path)` (older `enable_cache` is used only if `configure` is missing)
    - Stores raw FastF1 session data
    - Checked via `cache.load(plan)` → returns prepared pickle or None
 
@@ -199,6 +199,7 @@ Progress updates sent via queue:
 - **`ReplayLoadError`**: User-facing error, typically "replay could not be prepared"
 - **`DatabaseConnectionError` / `DatabaseOperationError`**: PostgreSQL issues
 - **FastF1 networking errors**: Handled with graceful degradation
+- **F1 sign-in missing or expired**: `is_auth_error` detects it; the loader raises "Sign in to your F1 account to download replay data.", the race catalogue shows a sign-in hint, and detailed timing falls back to recorded lap checkpoints. Sign in from Settings, Account.
 - **Contract version mismatches**: "Saved replay data is incompatible or damaged"
 - **Sample count zero**: "Position data for this session is unavailable"
 

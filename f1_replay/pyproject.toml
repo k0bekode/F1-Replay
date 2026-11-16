@@ -18,6 +18,9 @@ dependencies = [
     "trimesh>=4.12,<5",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
 [project.scripts]
 f1-replay-timing-tower = "f1_replay.tools.timing_tower_preview:main"
 f1-replay-db = "f1_replay.database.cli:main"

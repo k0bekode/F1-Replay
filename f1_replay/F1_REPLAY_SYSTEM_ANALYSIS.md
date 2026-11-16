@@ -1,7 +1,7 @@
 # F1 Replay System Analysis
 
 ## Overview
-The F1 Replay system is a Python application that prepares and displays controllable replays of Formula 1 sessions with timing, driver information, and circuit geometry. It uses FastF1 for data ingestion and PostgreSQL for caching.
+The F1 Replay system is a Python application that prepares and displays controllable replays of Formula 1 sessions with timing, driver information, and circuit geometry. It uses FastF1 (signed in with an F1 TV account) for data ingestion and PostgreSQL for caching and saved replays.
 
 ## Architecture
 
@@ -117,12 +117,16 @@ User UI (Pygame) ← ReplayPageController ← ReplayState
 ### File Caching
 - Prepared pickle files in user cache directory
 - HMAC-signed for authentication
-- Versioned format identifier ("prepared-v16-authenticated-session-identity")
+- Versioned format identifier ("prepared-v17-authenticated-session-identity")
 
 ## Session Types Supported
 - **RACE**: Grand Prix main race
 - **QUALIFYING**: Single-lap qualifying (with Q1/Q2/Q3 phases)
 - **SPRINT**: Sprint races (2026+ season)
+
+## F1 account
+
+FastF1 3.9 needs an F1 account token. `importers/fastf1_access.py` reads its status and starts or clears sign-in; Settings, Account shows the result. The token lasts about four days. Loaders turn authentication failures into a "Sign in to your F1 account" message.
 
 ## Key Design Decisions
 
