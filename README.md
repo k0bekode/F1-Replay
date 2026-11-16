@@ -1658,6 +1658,8 @@ There is no in-app editor for creating arbitrary telemetry windows. Driver View 
 
 For code changes, start with the [Driver View graph](f1_replay/src/f1_replay/ui/components/driver_view/trend_graph.py), the [Driver View screen](f1_replay/src/f1_replay/ui/screens/driver_view.py), and the [`DriverViewFrame` model](f1_replay/src/f1_replay/models/driver_view.py). Keep new display data in the frame/model flow, add rendering and input handling in the relevant UI component, and cover the behavior with focused tests.
 
+![Driver View Gif](assets/Gif/Driver.gif)
+
 ## Customization
 
 Use the application's **Settings** screen for available account and database options. Visual assets live under `assets`; the asset folders and licensing notes are documented in [assets/README.md](assets/README.md) and [the acknowledgements](f1_replay/docs/ACKNOWLEDGEMENTS.md). Keep asset paths and filenames consistent with the code that loads them.
@@ -1686,6 +1688,8 @@ No single project-wide license is included in this repository. Third-party asset
 ## ⚠️ Disclaimer
 
 This is an independent educational project and is not affiliated with, endorsed by, or sponsored by Formula 1, the FIA, F1 TV, or any team. Formula 1, team and driver names, marks and logos belong to their respective owners. FastF1 data access may require an F1 TV subscription and is intended for personal, non-commercial use; do not redistribute exported timing data.
+
+**The Replay works better for the current 2026 season and beyond optimisation and improvement updates will be enforced in later versions**
 
 ## References
 
