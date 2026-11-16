@@ -22,17 +22,17 @@ F1 Replay is a Python desktop application created for a Computer Science NEA. It
 
 The replay screens also have clickable playback controls and a seek bar. Keyboard shortcuts:
 
-| Key | Action |
-| --- | --- |
-| `Space` | Play or pause |
-| `Left` / `Right` | Seek backward or forward by 5 seconds |
-| `Home` | Reset playback to the start |
-| `1` / `2` / `3` / `4` | Set speed to 0.5x / 1x / 2x / 4x |
-| `Esc` | Open the pause menu |
-| `P` | Open the pause menu |
-| `D` or `Enter` | Open Driver View |
-| `C` | Toggle circuit corner labels |
-| `T` | Toggle the timing display mode where available |
+| Key                   | Action                                         |
+| --------------------- | ---------------------------------------------- |
+| `Space`               | Play or pause                                  |
+| `Left` / `Right`      | Seek backward or forward by 5 seconds          |
+| `Home`                | Reset playback to the start                    |
+| `1` / `2` / `3` / `4` | Set speed to 0.5x / 1x / 2x / 4x               |
+| `Esc`                 | Open the pause menu                            |
+| `P`                   | Open the pause menu                            |
+| `D` or `Enter`        | Open Driver View                               |
+| `C`                   | Toggle circuit corner labels                   |
+| `T`                   | Toggle the timing display mode where available |
 
 In Driver View, drag the 3D car to rotate it and scroll over it to zoom. The telemetry graph supports scroll-to-zoom, click-and-drag to select a time range, and middle-click or Shift-drag to pan. Double-click the graph to reset its view.
 
@@ -1687,7 +1687,7 @@ No single project-wide license is included in this repository. Third-party asset
 
 This is an independent educational project and is not affiliated with, endorsed by, or sponsored by Formula 1, the FIA, F1 TV, or any team. Formula 1, team and driver names, marks and logos belong to their respective owners. FastF1 data access may require an F1 TV subscription and is intended for personal, non-commercial use; do not redistribute exported timing data.
 
-## Reference images
+## References
 
 The following design references are kept with the project:
 
@@ -1696,6 +1696,12 @@ The following design references are kept with the project:
 ![Track reference design](assets/Tracks/ref%20image.png)
 
 [Open the track reference image](assets/Tracks/ref%20image.png)
+
+### Yellow & Red Flag
+
+![Track Red Gif](assets/Gif/Flag.gif)
+
+[Open the Yellow & Red Flag Gif](assets/Gif/Flag.gif)
 
 ## Further reading
 
