@@ -135,6 +135,7 @@ def test_sign_in_browser_works_without_stderr(monkeypatch) -> None:
 
     stored = _fake_browser_sign_in(monkeypatch)
     replies = []
+    browser_threads = []
 
     def open_url(url):
         port = int(url.rsplit("port=", 1)[1])
@@ -149,10 +150,16 @@ def test_sign_in_browser_works_without_stderr(monkeypatch) -> None:
             )
             replies.append(urllib.request.urlopen(request, timeout=5).status)
 
-        threading.Thread(target=reply, daemon=True).start()
+        thread = threading.Thread(target=reply, daemon=True)
+        browser_threads.append(thread)
+        thread.start()
 
     monkeypatch.setattr(sys, "stderr", None)
     fastf1_access.sign_in_browser(timeout=10, open_url=open_url)
+    # Sign-in finishes as soon as the token arrives, which can be before the
+    # fake browser thread has recorded the response, so wait for it.
+    for thread in browser_threads:
+        thread.join(timeout=5)
 
     assert stored == ["token-value"]
     assert replies == [200]
