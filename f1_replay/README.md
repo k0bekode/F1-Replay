@@ -73,7 +73,7 @@ Use `doctor` first. `bootstrap` is a separate initial setup operation and is not
 & '.\.venv\Scripts\python.exe' -m pytest -q
 ```
 
-The suite has 826 tests. The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. A full run takes around four minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
+The suite has 830 tests. The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. A full run takes around four minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
 
 ## Install on another machine
 
@@ -85,6 +85,39 @@ python -m venv .venv
 ```
 
 The `assets` and `data` folders sit next to this one and are not stored in the Git repository (they are large). Copy them beside `f1_replay`, giving this layout: `assets`, `data`, `database`, `f1_replay`. Configure PostgreSQL for that machine if saved replay features are required. Do not copy a local password-containing configuration into a shared submission.
+
+## Build a desktop executable
+
+PyInstaller must run on the operating system that is receiving the executable. It
+cannot produce a Windows build from macOS or a macOS build from Linux.
+
+On Windows, macOS or Linux, run:
+
+```powershell
+cd f1_replay
+python -m pip install -e ".[packaging]"
+python -m PyInstaller f1_replay.spec --noconfirm --clean
+```
+
+The build is written to `f1_replay/dist/F1-Replay`:
+
+- Windows: zip the `F1-Replay` folder and distribute the zip.
+- macOS: PyInstaller creates `F1-Replay.app`; zip the app for distribution.
+- Linux: distribute `dist/F1-Replay` as a tar/zip folder.
+
+The GitHub Actions workflow in `.github/workflows/build-executables.yml` builds
+all three native packages on their corresponding runners. Run it manually with
+**Actions > Build executables > Run workflow**, or push a `v*` tag.
+
+PostgreSQL is not bundled. On each user's machine, install PostgreSQL, create
+the tables with `python -m f1_replay.database.cli bootstrap` from the source
+folder, and put `database/connection.json` in the project folder chosen in
+Settings (the password may come from `F1_REPLAY_DB_PASSWORD` instead). Without a
+database the app still downloads and replays races through FastF1.
+
+The packaged app has no console. Anything it would print goes to
+`%LOCALAPPDATA%\F1Replay\logs\output.log` on Windows. Settings are saved in the
+normal per-user location, not inside the executable folder.
 
 ## Documentation
 

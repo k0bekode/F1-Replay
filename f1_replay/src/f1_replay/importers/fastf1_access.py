@@ -8,6 +8,10 @@ never reads, stores or logs credentials.
 
 from __future__ import annotations
 
+import threading
+import time
+import webbrowser
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
@@ -44,9 +48,7 @@ class AuthStatus:
         }[self.state]
 
 
-AUTH_HELP = (
-    "Sign in once with: python -m fastf1 auth f1tv --authenticate"
-)
+AUTH_HELP = "Sign in from Settings, Account."
 
 
 def configure_cache(directory: str) -> None:
@@ -89,16 +91,73 @@ def auth_status() -> AuthStatus:
     )
 
 
-def sign_in_browser() -> None:
+SIGN_IN_TIMEOUT_SECONDS = 300.0
+_sign_in_cancelled = threading.Event()
+
+
+def sign_in_browser(
+    timeout: float = SIGN_IN_TIMEOUT_SECONDS,
+    open_url: Callable[[str], object] = webbrowser.open,
+) -> None:
     """Open the F1 sign-in page in the browser and store the new token.
 
-    Blocks until the sign-in completes, so call it from a worker thread. The
+    FastF1's own browser sign-in only prints the page address and then waits
+    with no time limit. A packaged app has no console, so nobody sees the
+    address and the wait never ends. This uses FastF1's local reply server and
+    token check, but opens the page itself, stops after ``timeout`` seconds
+    and can be cancelled with :func:`cancel_sign_in`.
+
+    Blocks until the sign-in finishes, so call it from a worker thread. The
     password is typed into the F1 page only; this program never sees it.
     """
 
-    from fastf1.internals.f1account import get_token
+    from fastf1.exceptions import F1AuthError
+    from fastf1.internals.f1account import token_manager
+    from fastf1.internals.f1account import browser
 
-    get_token(force_renew=True, method="browser")
+    _sign_in_cancelled.clear()
+
+    class QuietAuthHandler(browser._AuthHandler):
+        # Python's web server logs every request to sys.stderr. A windowed
+        # exe has no stderr (it is None), so logging crashed the reply and
+        # the browser reported "Could not connect".
+        def log_message(self, format, *args):  # noqa: A002 - stdlib signature
+            pass
+
+    def authenticate():
+        with browser._AuthServer() as server:
+            server.RequestHandlerClass = QuietAuthHandler
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                open_url(f"{browser.LOGIN_URL}?port={server.server_port}")
+                deadline = time.monotonic() + timeout
+                while not server.received.wait(0.25):
+                    if _sign_in_cancelled.is_set():
+                        raise F1AuthError("Sign-in was cancelled.")
+                    if time.monotonic() >= deadline:
+                        raise F1AuthError("Sign-in timed out.")
+            finally:
+                server.shutdown()
+            token = server.token
+        if not token:
+            raise F1AuthError(
+                "Sign-in returned no subscription token. "
+                "An active F1 TV subscription is required."
+            )
+        try:
+            browser._verify_jwt(token)
+        except Exception as error:  # noqa: BLE001 - any failure is a bad token
+            raise F1AuthError(f"Token verification failed: {error}") from error
+        return browser.SubscriptionToken.from_jwt(token)
+
+    token_manager.get(True, authenticate)
+
+
+def cancel_sign_in() -> None:
+    """Stop a sign-in that is still waiting for the browser."""
+
+    _sign_in_cancelled.set()
 
 
 def sign_out() -> None:

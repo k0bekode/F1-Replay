@@ -39,3 +39,10 @@ evidence/logs/test_runs/
 # Downloaded provider cache and Windows folder metadata
 /database/cache/fastf1/
 desktop.ini
+
+# PyInstaller build output (the .spec file is source and stays tracked)
+build/
+dist/
+*.exe
+*.pkg
+*.pyz

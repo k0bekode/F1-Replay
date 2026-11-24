@@ -2,6 +2,7 @@
 
 from functools import cache
 from pathlib import Path
+import sys
 
 
 # 
@@ -44,6 +45,15 @@ def resolve_asset(relative_path: str | Path) -> Path:
         if requested.is_file():
             return requested
         raise FileNotFoundError(f"UI asset does not exist: {requested}")
+
+    bundle_directory = getattr(sys, "_MEIPASS", None)
+    if bundle_directory:
+        candidate = Path(bundle_directory) / "assets" / requested
+        if candidate.is_file():
+            return candidate
+        candidate = Path(bundle_directory) / requested
+        if candidate.is_file():
+            return candidate
 
     for parent in Path(__file__).resolve().parents:
         candidate = parent / "assets" / requested

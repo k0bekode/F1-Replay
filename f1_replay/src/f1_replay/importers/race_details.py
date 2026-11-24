@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -62,6 +63,11 @@ class HandmadeRaceDetailsProvider:
 
     @classmethod
     def _find_data_path(cls) -> Path:
+        bundle_directory = getattr(sys, "_MEIPASS", None)
+        if bundle_directory:
+            candidate = Path(bundle_directory) / cls.RELATIVE_DATA_PATH
+            if candidate.is_file():
+                return candidate
         for parent in Path(__file__).resolve().parents:
             candidate = parent / cls.RELATIVE_DATA_PATH
             if candidate.is_file():

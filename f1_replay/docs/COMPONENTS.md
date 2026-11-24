@@ -44,7 +44,7 @@ FastF1 3.9 needs an F1 account token (F1 TV subscription) to download data. `imp
 
 - `configure_cache(directory)`: uses `Cache.configure` where available, else the older `enable_cache`.
 - `auth_status()`: returns an `AuthStatus` (`SIGNED_IN`, `EXPIRED`, `SIGNED_OUT` or `UNSUPPORTED`) with the account name, plan and expiry read from FastF1's stored token.
-- `sign_in_browser()` and `sign_out()`: sign in through the browser and clear the stored token. The application never sees the password.
+- `sign_in_browser()` and `sign_out()`: sign in through the browser and clear the stored token. The application never sees the password. Sign-in opens the F1 page itself, waits at most five minutes and can be stopped with `cancel_sign_in()`. FastF1's own browser sign-in only prints the address and waits forever, which fails in the packaged app because it has no console. The local reply server also does not log requests, because a windowed app has no `stderr` to write to.
 - `is_auth_error(error)`: lets loaders show "Sign in to your F1 account" instead of a raw error.
 
 FastF1 stores the token at `%LOCALAPPDATA%astf11auth_token.json`. It lasts about four days; after that, sign in again from Settings, Account. Replays already saved in PostgreSQL still open without signing in.

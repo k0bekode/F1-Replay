@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,7 +21,13 @@ from pathlib import Path
 
 def default_settings_path() -> Path:
     """Return the per-user settings path for lightweight app preferences."""
-    return Path.home() / "AppData" / "Roaming" / "F1Replay" / "settings.json"
+    if sys.platform == "win32":
+        base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+        return base / "F1Replay" / "settings.json"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "F1Replay" / "settings.json"
+    base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    return base / "F1Replay" / "settings.json"
 
 
 @dataclass

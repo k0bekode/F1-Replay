@@ -12,8 +12,6 @@ from f1_replay.database.config import DatabaseConfig
 from f1_replay.database.connection import check_database_health
 from f1_replay.errors import (
     DatabaseConfigurationError,
-    DatabaseConnectionError,
-    DatabaseOperationError,
 )
 from f1_replay.importers import fastf1_access
 from f1_replay.importers.fastf1_access import AuthState, AuthStatus
@@ -182,6 +180,9 @@ class SettingsScreen:
         if self._video is not None:
             self._video.close()
         self.database_panel.close()
+        # A sign-in still waiting for the browser would keep the app's
+        # process alive after the window closes, so stop it first.
+        fastf1_access.cancel_sign_in()
         self._account_executor.shutdown(wait=False, cancel_futures=True)
 
     def _read_account_status(self) -> AuthStatus:
@@ -215,12 +216,17 @@ class SettingsScreen:
         self._account_future = None
         try:
             future.result()
-        except Exception:  # noqa: BLE001 - report, do not crash the UI
-            self.account_message = (
-                "Sign-in did not complete."
-                if self._account_action == "sign_in"
-                else "Could not sign out."
-            )
+        except Exception as error:  # noqa: BLE001 - report, do not crash the UI
+            if self._account_action == "sign_in":
+                reason = str(error).strip()
+                # FastF1's sign-in errors are short and meant for the user.
+                self.account_message = (
+                    f"Sign-in did not complete: {reason}"
+                    if reason and len(reason) <= 90
+                    else "Sign-in did not complete."
+                )
+            else:
+                self.account_message = "Could not sign out."
             self.account_message_colour = (255, 80, 80)
         else:
             self.account_message = (

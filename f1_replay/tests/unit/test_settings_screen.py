@@ -236,7 +236,6 @@ def test_toggle_preferences_are_persisted(tmp_path) -> None:
 
 
 def _account_screen(tmp_path, statuses, **hooks):
-    from f1_replay.importers.fastf1_access import AuthStatus
 
     pygame.init()
     pygame.display.set_mode((1, 1))
@@ -320,7 +319,7 @@ def test_failed_sign_in_reports_without_crashing(tmp_path) -> None:
             if screen._account_future is None:
                 break
             time.sleep(0.01)
-        assert screen.account_message == "Sign-in did not complete."
+        assert screen.account_message == "Sign-in did not complete: cancelled"
         assert screen.account_status.state is AuthState.SIGNED_OUT
     finally:
         screen.close()

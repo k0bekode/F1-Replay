@@ -56,3 +56,103 @@ def test_auth_status_reports_stored_token_state(monkeypatch) -> None:
     assert with_token(SimpleNamespace(is_valid=lambda: False)) is AuthState.EXPIRED
     assert with_token(SimpleNamespace(is_valid=lambda: True)) is AuthState.SIGNED_IN
     assert fastf1_access.AuthStatus(AuthState.SIGNED_IN).ready
+
+
+def _fake_browser_sign_in(monkeypatch):
+    """Replace FastF1's token check and store with fakes; return the store."""
+    from fastf1.internals.f1account import browser, token_manager
+
+    stored = []
+    monkeypatch.setattr(browser, "_verify_jwt", lambda token: {})
+    monkeypatch.setattr(
+        browser.SubscriptionToken, "from_jwt", classmethod(lambda cls, value: value)
+    )
+    monkeypatch.setattr(
+        token_manager, "get", lambda force, auth: stored.append(auth())
+    )
+    return stored
+
+
+def test_sign_in_browser_opens_page_and_stores_returned_token(monkeypatch) -> None:
+    import json
+    import threading
+    import urllib.parse
+    import urllib.request
+
+    stored = _fake_browser_sign_in(monkeypatch)
+    opened = []
+
+    def open_url(url):
+        opened.append(url)
+        port = int(url.rsplit("port=", 1)[1])
+        cookie = urllib.parse.quote(
+            json.dumps({"data": {"subscriptionToken": "token-value"}})
+        )
+        body = json.dumps({"loginSession": cookie}).encode()
+
+        def reply():
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{port}/auth", data=body, method="POST"
+            )
+            urllib.request.urlopen(request, timeout=5).read()
+
+        threading.Thread(target=reply, daemon=True).start()
+
+    fastf1_access.sign_in_browser(timeout=10, open_url=open_url)
+
+    assert opened and opened[0].startswith("https://f1login.fastf1.dev?port=")
+    assert stored == ["token-value"]
+
+
+def test_sign_in_browser_times_out_instead_of_waiting_forever(monkeypatch) -> None:
+    import pytest
+    from fastf1.exceptions import F1AuthError
+
+    stored = _fake_browser_sign_in(monkeypatch)
+    with pytest.raises(F1AuthError, match="timed out"):
+        fastf1_access.sign_in_browser(timeout=0.3, open_url=lambda url: None)
+    assert stored == []
+
+
+def test_cancel_sign_in_stops_a_waiting_sign_in(monkeypatch) -> None:
+    import pytest
+    from fastf1.exceptions import F1AuthError
+
+    _fake_browser_sign_in(monkeypatch)
+    with pytest.raises(F1AuthError, match="cancelled"):
+        fastf1_access.sign_in_browser(
+            timeout=30, open_url=lambda url: fastf1_access.cancel_sign_in()
+        )
+
+
+def test_sign_in_browser_works_without_stderr(monkeypatch) -> None:
+    """A windowed exe has sys.stderr = None; the reply server must not log."""
+    import json
+    import sys
+    import threading
+    import urllib.parse
+    import urllib.request
+
+    stored = _fake_browser_sign_in(monkeypatch)
+    replies = []
+
+    def open_url(url):
+        port = int(url.rsplit("port=", 1)[1])
+        cookie = urllib.parse.quote(
+            json.dumps({"data": {"subscriptionToken": "token-value"}})
+        )
+        body = json.dumps({"loginSession": cookie}).encode()
+
+        def reply():
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{port}/auth", data=body, method="POST"
+            )
+            replies.append(urllib.request.urlopen(request, timeout=5).status)
+
+        threading.Thread(target=reply, daemon=True).start()
+
+    monkeypatch.setattr(sys, "stderr", None)
+    fastf1_access.sign_in_browser(timeout=10, open_url=open_url)
+
+    assert stored == ["token-value"]
+    assert replies == [200]
