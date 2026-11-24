@@ -15,6 +15,9 @@ datas = [
     # SQL files are read with importlib.resources, which PyInstaller cannot
     # detect, so they are listed here explicitly.
     (str(migrations / "*.sql"), "f1_replay/database/migrations"),
+    # The Apache-2.0 licence and notice must travel with every copy.
+    (str(project_root.parent / "LICENSE"), "."),
+    (str(project_root.parent / "NOTICE"), "."),
 ]
 
 icon = None
@@ -64,7 +67,7 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name="F1-Replay",
+    name="F1 Replay",
 )
 
 if sys.platform == "darwin":
