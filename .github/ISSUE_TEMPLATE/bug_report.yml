@@ -13,8 +13,8 @@ body:
     id: version
     attributes:
       label: F1 Replay version
-      description: Shown on the main menu and in Settings, for example v1.0.0.
-      placeholder: v1.0.0
+      description: Shown on the main menu and in Settings, for example vb1.0.0 or v1.0.0.
+      placeholder: vb1.0.0
     validations:
       required: true
   - type: dropdown
