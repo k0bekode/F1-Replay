@@ -106,8 +106,45 @@ The build is written to `f1_replay/dist/F1-Replay`:
 - Linux: distribute `dist/F1-Replay` as a tar/zip folder.
 
 The GitHub Actions workflow in `.github/workflows/build-executables.yml` builds
-all three native packages on their corresponding runners. Run it manually with
-**Actions > Build executables > Run workflow**, or push a `v*` tag.
+all three native packages on their corresponding runners. Run it by hand with
+**Actions > Build executables > Run workflow** to get test builds (kept as
+workflow artifacts, nothing published), or push a version tag to publish a
+release (below).
+
+## Versions and releases
+
+The version number lives in one place, `__version__` in
+`src/f1_replay/__init__.py`. `pyproject.toml`, the main menu and Settings all
+read it from there. Versions follow semantic versioning (`MAJOR.MINOR.PATCH`):
+MAJOR for changes that break saved data or remove features, MINOR for new
+features, PATCH for bug fixes only.
+
+There are three release channels:
+
+| Channel | Example tag | Where it comes from | GitHub shows it as |
+|---|---|---|---|
+| Beta | `v1.1.0-beta.1` | `main`, while a new version is being tested | Pre-release |
+| Current | `v1.1.0` | `main`, once the beta is stable | Latest |
+| LTS | `v1.0.1` | a `release/1.0` branch that only receives bug fixes | Release |
+
+To publish a release:
+
+1. Set `__version__` to the new version, for example `"1.1.0-beta.1"`.
+2. Add a `## [1.1.0-beta.1] - YYYY-MM-DD` section to `CHANGELOG.md`.
+3. Commit, then tag and push from the repository root:
+
+   ```powershell
+   git tag v1.1.0-beta.1
+   git push origin main v1.1.0-beta.1
+   ```
+
+The workflow checks that the tag matches `__version__`, builds Windows, macOS
+and Linux, and publishes a GitHub release with the zips attached and the
+changelog section as its notes. Any tag containing a hyphen is a pre-release.
+
+For an LTS line, branch from its last release (`git switch -c release/1.0
+v1.0.0`), copy bug fixes onto it with `git cherry-pick`, bump the patch
+version and tag it the same way (`v1.0.1`). Keep at most one LTS line.
 
 PostgreSQL is not bundled. On each user's machine, install PostgreSQL, create
 the tables with `python -m f1_replay.database.cli bootstrap` from the source

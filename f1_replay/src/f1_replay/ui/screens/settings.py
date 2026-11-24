@@ -8,6 +8,7 @@ from typing import ClassVar
 
 import pygame
 
+from f1_replay import __version__
 from f1_replay.database.config import DatabaseConfig
 from f1_replay.database.connection import check_database_health
 from f1_replay.errors import (
@@ -756,7 +757,7 @@ class SettingsScreen:
             self._draw_text_in_rect(surface, line, line_rect, font_size, (205, 208, 216))
         self._settings_pill(surface, (560, 600, 1200, 110), scale, ox, oy)
         copy("APPLICATION VERSION", 590, 613, size=18, colour=(185, 190, 204))
-        copy("2.0.3", 590, 652, size=27)
+        copy(__version__, 590, 652, size=27)
         self._settings_pill(surface, (560, 730, 1200, 190), scale, ox, oy)
         copy("DATA AND STORAGE", 590, 749, size=22)
         copy("Historical session data is provided through FastF1.", 590, 790, size=20, colour=(205, 208, 216))
