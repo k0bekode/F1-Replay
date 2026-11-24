@@ -5,13 +5,22 @@ Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR for changes that break saved data or remove features, MINOR for new
 features, PATCH for bug fixes only.
 
-When releasing, add a section headed `## [x.y.z] - YYYY-MM-DD` (or
-`## [x.y.z-beta.n] - YYYY-MM-DD`). The release workflow copies that section
-into the GitHub release notes.
+When releasing, add a section headed with the release tag, for example
+`## [v1.1.0] - YYYY-MM-DD` or, for a beta, `## [vb1.1.0] - YYYY-MM-DD`. The
+release workflow copies that section into the GitHub release notes.
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-24
+### Added
+- Design documents for a future `.f1r` v2 format: field inventory, draft
+  contract and evaluation plan (in `f1_replay/docs/proposals/`). v2 is not implemented.
+
+### Fixed
+- `.f1r` import accepted any version starting with `f1r.` (such as `f1r.v2`)
+  and read it as v1. It now accepts only `f1r.v1` and rejects anything else
+  with a clear "unsupported format version" error.
+
+## [v1.0.0] - 2026-11-24
 
 First public release, with desktop builds for Windows, macOS and Linux.
 

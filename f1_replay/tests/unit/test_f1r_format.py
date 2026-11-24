@@ -303,6 +303,16 @@ def test_import_f1r_rejects_unsupported_version() -> None:
         f1r_dict_to_session(payload)
 
 
+@pytest.mark.parametrize("version", ["f1r.v2", "f1r.v10", "f1r.v1.1", "f1r.", "F1R.V1", " f1r.v1"])
+def test_import_f1r_accepts_only_exact_v1_version(version: str) -> None:
+    """A newer or look-alike version must not be read as v1."""
+    payload = _valid_f1r_payload()
+    payload["format_version"] = version
+
+    with pytest.raises(F1RMalformedFileError, match="Unsupported format version"):
+        f1r_dict_to_session(payload)
+
+
 def test_import_f1r_rejects_empty_drivers_list() -> None:
     """Test 102: Reject .f1r file with an empty driver list."""
     payload = _valid_f1r_payload()

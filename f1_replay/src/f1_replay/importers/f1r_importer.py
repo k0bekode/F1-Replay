@@ -30,6 +30,7 @@ from f1_replay.models.replay_session import (
 from f1_replay.validation.race_data_validator import validate_race_samples
 
 
+SUPPORTED_FORMAT_VERSION = "f1r.v1"
 MANDATORY_SECTIONS = ("format_version", "race_metadata", "circuit", "drivers", "samples")
 CIRCUIT_MANDATORY_KEYS = (
     "circuit_id",
@@ -81,10 +82,13 @@ def f1r_dict_to_session(payload: dict[str, Any], *, validate: bool = True) -> Lo
         if section not in payload:
             raise F1RMalformedFileError(f"Missing mandatory section in .f1r file: '{section}'")
 
+    # Exact match: a newer file such as f1r.v2 must fail clearly here rather
+    # than be read with v1 rules.
     version_str = str(payload["format_version"])
-    if not version_str.startswith("f1r."):
+    if version_str != SUPPORTED_FORMAT_VERSION:
         raise F1RMalformedFileError(
-            f"Unsupported format version: '{version_str}'. Expected 'f1r.v1'."
+            f"Unsupported format version: '{version_str}'. "
+            f"Expected '{SUPPORTED_FORMAT_VERSION}'."
         )
 
     # 2. Section types check

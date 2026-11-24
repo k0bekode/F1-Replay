@@ -1,5 +1,11 @@
 # Export Capabilities Summary
 
+> Current implementation: `f1r.v1`. The [v2 draft contract](docs/proposals/F1R_V2_DRAFT.md),
+> [field inventory](docs/proposals/F1R_FIELD_INVENTORY.md) and [evaluation plan](docs/proposals/F1R_V2_PLAN.md)
+> describe proposed work, not available v2 support. The current v1 export retains only
+> the first session of a weekend and a subset of replay fields; it is not a complete
+> backup of telemetry channels, events or circuit geometry.
+
 The F1 replay system supports exporting data out of the application in two formats:
 
 ## **.f1r Format** - Custom replay export
