@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "f1-replay"
 dynamic = ["version"]
 description = "Formula 1 race replay and analysis application"
 requires-python = ">=3.12"
+license = "Apache-2.0"
 dependencies = [
     "fastf1>=3.9.2,<4",
     "numpy>=1.26",
@@ -19,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
 packaging = ["pyinstaller>=6.16,<7"]
 
 [project.scripts]

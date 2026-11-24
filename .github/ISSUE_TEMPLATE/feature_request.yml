@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an idea or improvement for F1 Replay.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: When I watch a replay I can't ...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else you considered
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Data terms
+      options:
+        - label: This idea does not sell, share or redistribute F1 data (F1 Replay is non-commercial).
+          required: true

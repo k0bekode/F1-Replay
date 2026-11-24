@@ -1683,7 +1683,11 @@ If you plan to contribute through GitHub, describe the change and how it was tes
 
 ## 📝 License
 
-No single project-wide license is included in this repository. Third-party asset sources and acknowledgements are listed in [f1_replay/docs/ACKNOWLEDGEMENTS.md](f1_replay/docs/ACKNOWLEDGEMENTS.md); the track artwork's license is also kept with the assets. Ask the author before reusing or redistributing project code or bundled material.
+F1 Replay's source code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for what the licence does not cover.
+
+The licence covers the code only. It grants no rights to Formula 1, F1, FIA or F1 TV names and logos, to team and driver names, or to race data obtained through FastF1. Third-party assets keep their own licences: sources are listed in [f1_replay/docs/ACKNOWLEDGEMENTS.md](f1_replay/docs/ACKNOWLEDGEMENTS.md), and the track artwork's licence is kept with the assets.
+
+Contributions are accepted under the same licence; see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## ⚠️ Disclaimer
 

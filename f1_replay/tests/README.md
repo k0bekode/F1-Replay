@@ -1,6 +1,6 @@
 # F1 Replay Tests
 
-This directory contains the automated test suite for the F1 Replay application. The tests are written using `pytest` (830 at last count, including the F1 sign-in helpers and the Settings Account section).
+This directory contains the automated test suite for the F1 Replay application. The tests are written using `pytest` (852 at last count, including the F1 sign-in helpers, the Settings Account section and the release tag format).
 
 ## Directory Structure
 - `unit/`: Contains isolated unit tests for individual components, algorithms, and UI screens.

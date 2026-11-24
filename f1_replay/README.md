@@ -73,18 +73,18 @@ Use `doctor` first. `bootstrap` is a separate initial setup operation and is not
 & '.\.venv\Scripts\python.exe' -m pytest -q
 ```
 
-The suite has 830 tests. The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. A full run takes around four minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
+The suite has 852 tests. The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. A full run takes around five minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
 
 ## Install on another machine
 
-Use Python 3.12 or newer, create a new environment in this folder and install the project and test runner:
+Use Python 3.12 or newer, create a new environment in this folder and install the project, the test runner and the linter:
 
 ```powershell
 python -m venv .venv
 & '.\.venv\Scripts\python.exe' -m pip install -e ".[dev]"
 ```
 
-The `assets` and `data` folders sit next to this one and are not stored in the Git repository (they are large). Copy them beside `f1_replay`, giving this layout: `assets`, `data`, `database`, `f1_replay`. Configure PostgreSQL for that machine if saved replay features are required. Do not copy a local password-containing configuration into a shared submission.
+The `assets` and `data` folders sit next to this one and are included in the repository, so a clone already has the layout the app expects: `assets`, `data`, `database`, `f1_replay`. Configure PostgreSQL for that machine if saved replay features are required. Do not copy a local password-containing configuration into a shared submission.
 
 ## Build a desktop executable
 
@@ -99,11 +99,11 @@ python -m pip install -e ".[packaging]"
 python -m PyInstaller f1_replay.spec --noconfirm --clean
 ```
 
-The build is written to `f1_replay/dist/F1-Replay`:
+The build is written to `f1_replay/dist/F1 Replay`:
 
-- Windows: zip the `F1-Replay` folder and distribute the zip.
+- Windows: zip the `F1 Replay` folder (it contains `F1-Replay.exe`) and distribute the zip.
 - macOS: PyInstaller creates `F1-Replay.app`; zip the app for distribution.
-- Linux: distribute `dist/F1-Replay` as a tar/zip folder.
+- Linux: distribute `dist/F1 Replay` as a tar/zip folder.
 
 The GitHub Actions workflow in `.github/workflows/build-executables.yml` builds
 all three native packages on their corresponding runners. Run it by hand with
@@ -114,47 +114,12 @@ release (below).
 ## Versions and releases
 
 The version number lives in one place, `__version__` in
-`src/f1_replay/__init__.py`. `pyproject.toml`, the main menu and Settings all
-read it from there. Versions follow semantic versioning (`MAJOR.MINOR.PATCH`):
-MAJOR for changes that break saved data or remove features, MINOR for new
-features, PATCH for bug fixes only.
-
-There are three release channels:
-
-| Channel | Example tag | Where it comes from | GitHub shows it as |
-|---|---|---|---|
-| Beta | `v1.1.0-beta.1` | `main`, while a new version is being tested | Pre-release |
-| Current | `v1.1.0` | `main`, once the beta is stable | Latest |
-| LTS | `v1.0.1` | a `release/1.0` branch that only receives bug fixes | Release |
-
-To publish a release:
-
-1. Set `__version__` to the new version, for example `"1.1.0-beta.1"`.
-2. Add a `## [1.1.0-beta.1] - YYYY-MM-DD` section to `CHANGELOG.md`.
-3. Commit, then tag and push from the repository root:
-
-   ```powershell
-   git tag v1.1.0-beta.1
-   git push origin main v1.1.0-beta.1
-   ```
-
-The workflow checks that the tag matches `__version__`, builds Windows, macOS
-and Linux, and publishes a GitHub release with the zips attached and the
-changelog section as its notes. Any tag containing a hyphen is a pre-release.
-
-For an LTS line, branch from its last release (`git switch -c release/1.0
-v1.0.0`), copy bug fixes onto it with `git cherry-pick`, bump the patch
-version and tag it the same way (`v1.0.1`). Keep at most one LTS line.
-
-PostgreSQL is not bundled. On each user's machine, install PostgreSQL, create
-the tables with `python -m f1_replay.database.cli bootstrap` from the source
-folder, and put `database/connection.json` in the project folder chosen in
-Settings (the password may come from `F1_REPLAY_DB_PASSWORD` instead). Without a
-database the app still downloads and replays races through FastF1.
-
-The packaged app has no console. Anything it would print goes to
-`%LOCALAPPDATA%\F1Replay\logs\output.log` on Windows. Settings are saved in the
-normal per-user location, not inside the executable folder.
+`src/f1_replay/__init__.py`; `pyproject.toml`, the main menu and Settings read
+it from there. Releases are published by pushing a tag: `v1.1.0` for a stable
+release, `vb1.1.0` for the first beta of 1.1.0 and `vb1.1.0.2` for the second. The rules for what counts as a patch, minor or
+major version, and for the beta, current and LTS channels, are in
+[RELEASING.md](../RELEASING.md). To contribute a change, see
+[CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Documentation
 
