@@ -40,4 +40,4 @@ serious or repeated behaviour.
 ## Attribution
 
 This code is based on the principles of the
-[Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
+[Contributor Covenant](https://www.contributor-covenant.org/), version 3.0.
