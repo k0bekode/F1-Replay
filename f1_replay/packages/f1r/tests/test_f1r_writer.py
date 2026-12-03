@@ -135,3 +135,18 @@ def test_non_finite_table_value_rejected(sample_document, tmp_path) -> None:
         {"timestamp": float("nan"), "status": "1", "message": ""}]})
     with pytest.raises(InvalidValueError):
         f1r.write_document(replace(sample_document, sessions=sessions), tmp_path / "a.f1r")
+
+
+def test_a_read_document_can_be_written_again(tmp_path, sample_document):
+    first = f1r.write_document(sample_document, tmp_path / "a.f1r")
+    loaded = f1r.read_document(first)
+    second = f1r.read_document(f1r.write_document(loaded, tmp_path / "b.f1r"))
+    assert second.header["document_id"] == loaded.header["document_id"]
+    assert second.header["event"] == sample_document.header["event"]
+
+
+def test_writing_a_header_from_another_format_version_is_refused(tmp_path, sample_document):
+    loaded = f1r.read_document(f1r.write_document(sample_document, tmp_path / "a.f1r"))
+    header = dict(loaded.header, format_version="f1r.v3")
+    with pytest.raises(f1r.errors.UnsupportedVersionError):
+        f1r.write_document(f1r.F1RDocument(header, loaded.sessions), tmp_path / "b.f1r")

@@ -16,7 +16,7 @@ import numpy as np
 import f1r
 from f1r.checks import check_column, check_float_array, check_json_finite, dump_json
 from f1r.document import Column, F1RDocument, F1RDriver, F1RGeometry, F1RSession
-from f1r.errors import MalformedError
+from f1r.errors import MalformedError, UnsupportedVersionError
 from f1r.manifest import validate_manifest
 from f1r.registry import (
     DRIVER_CHANNELS,
@@ -79,9 +79,24 @@ def _write_members(zf: zipfile.ZipFile, document: F1RDocument,
     return manifest, parts
 
 
+# Fields the writer always sets itself. A header from read_document carries
+# them; they are accepted (and replaced) only if they match this writer.
+_FORMAT_FIELDS = {
+    "format_version": f1r.FORMAT_VERSION,
+    "format_revision": f1r.FORMAT_REVISION,
+    "storage_profile": f1r.STORAGE_PROFILE,
+}
+
+
 def _header(header: dict[str, Any]) -> dict[str, Any]:
+    header = dict(header)
+    for key, current in _FORMAT_FIELDS.items():
+        if key in header and header.pop(key) != current:
+            raise UnsupportedVersionError(
+                f"header {key} does not match this writer ({current!r})"
+            )
     require_keys(header, HEADER_REQUIRED | HEADER_OPTIONAL, "header", HEADER_REQUIRED)
-    creator = dict(header["creator"])
+    creator = {k: v for k, v in header["creator"].items() if k != "f1r_version"}
     require_keys(creator, frozenset({"application", "application_version"}), "creator")
     creator["f1r_version"] = f1r.__version__
     exported_at = header.get("exported_at") or (
