@@ -25,19 +25,24 @@ def test_build_track_boundaries_supports_per_point_widths() -> None:
         closed=False,
     )
 
-    assert inner == pytest.approx(
-        [
-            (0.0, -1.0),
-            (5.0, -2.0),
-            (10.0, -3.0),
-        ]
+    # pytest 9's approx does not compare nested tuples, so compare arrays.
+    assert np.asarray(inner) == pytest.approx(
+        np.array(
+            [
+                (0.0, -1.0),
+                (5.0, -2.0),
+                (10.0, -3.0),
+            ]
+        )
     )
-    assert outer == pytest.approx(
-        [
-            (0.0, 1.0),
-            (5.0, 2.0),
-            (10.0, 3.0),
-        ]
+    assert np.asarray(outer) == pytest.approx(
+        np.array(
+            [
+                (0.0, 1.0),
+                (5.0, 2.0),
+                (10.0, 3.0),
+            ]
+        )
     )
 
 

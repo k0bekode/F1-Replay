@@ -320,10 +320,11 @@ def test_track_width_changes_do_not_move_centre_line(circuit: Circuit) -> None:
         num_samples=100,
     )
 
-    assert [(sample.centre_x, sample.centre_y) for sample in varied_samples] == (
-        pytest.approx(
-            [(sample.centre_x, sample.centre_y) for sample in constant_samples]
-        )
+    # pytest 9's approx does not compare nested tuples, so compare arrays.
+    assert np.array(
+        [(sample.centre_x, sample.centre_y) for sample in varied_samples]
+    ) == pytest.approx(
+        np.array([(sample.centre_x, sample.centre_y) for sample in constant_samples])
     )
 
 
