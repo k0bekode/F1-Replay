@@ -11,6 +11,19 @@ application. It depends on NumPy and the Python standard library. Use
 :func:`open` to inspect a manifest and read members on demand, or
 :func:`read_document` to load and validate the complete file.
 
+The easy way: load a file and use it like any other data library::
+
+    >>> import f1r
+    >>> replay = f1r.load("race.f1r")
+    >>> replay
+    <Replay 2026 R3 Australian Grand Prix: qualifying, race>
+    >>> ver = replay["race"]["VER"]
+    >>> ver.speed_kmh            # numpy array, missing values masked
+    >>> ver.to_pandas()          # needs: pip install f1r[pandas]
+    >>> f1r.save(replay, "copy.f1r")
+
+The lower-level API below reads members on demand.
+
 Inspecting a file and reading one channel::
 
     >>> import f1r
@@ -52,6 +65,7 @@ from f1r.document import (
     F1RGeometry,
     F1RSession,
 )
+from f1r.friendly import Driver, Replay, Session, load, save
 from f1r.reader import F1RFile, Limits, open, read_document
 from f1r.writer import write_document
 
@@ -60,15 +74,20 @@ __all__ = [
     "FORMAT_VERSION",
     "STORAGE_PROFILE",
     "Column",
+    "Driver",
     "F1RDocument",
     "F1RDriver",
     "F1RFile",
     "F1RGeometry",
     "F1RSession",
     "Limits",
+    "Replay",
+    "Session",
     "__version__",
+    "load",
     "open",
     "read_document",
     "registry",
+    "save",
     "write_document",
 ]
