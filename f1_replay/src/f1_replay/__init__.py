@@ -1,6 +1,7 @@
 """Final F1 replay application package."""
 
 import re
+from typing import NamedTuple
 
 # The single source of the version number. pyproject.toml, the main menu,
 # Settings and the release workflow all read it from here.
@@ -11,7 +12,7 @@ import re
 #
 # Betas are written "1.1.0b1" here because Python packaging requires that
 # form; release_tag() turns it into the project's vb tag.
-__version__ = "1.0.0b1"
+__version__ = "1.0.1b1"
 
 # True only on a release/<major>.<minor> branch chosen for long-term support.
 # The app then shows "LTS v1.0.4" instead of "v1.0.4". The git tag itself
@@ -45,3 +46,34 @@ def display_version(version: str = __version__, lts: bool = LTS) -> str:
 
     tag = release_tag(version)
     return f"LTS {tag}" if lts and not tag.startswith("vb") else tag
+
+
+class BuildName(NamedTuple):
+    """A release's nickname and the accent colour it is shown in."""
+
+    nickname: str
+    colour: tuple[int, int, int]
+
+
+# Each beta release is named after one of the best debuts in F1 history.
+# Keyed by the release number without the beta suffix, so every beta of
+# 1.0.2 (vb1.0.2, vb1.0.2.2, ...) shares the name Villeneuve.
+BUILD_NAMES: dict[str, BuildName] = {
+    # Giuseppe Farina won the first World Championship race (Silverstone 1950).
+    "1.0.1": BuildName("Farina", (214, 32, 48)),       # Alfa Romeo red
+    # Jacques Villeneuve took pole on his debut (Australia 1996).
+    "1.0.2": BuildName("Villeneuve", (72, 140, 255)),  # Williams blue
+    # Lewis Hamilton finished on the podium in his first nine races (2007).
+    "1.0.3": BuildName("Hamilton", (200, 206, 214)),   # McLaren silver
+}
+
+
+def build_name(version: str = __version__) -> BuildName | None:
+    """Return the nickname and colour for ``version``, or None if it has none."""
+
+    match = _VERSION.fullmatch(version)
+    if match is None:
+        raise ValueError(
+            f"Version {version!r} must look like 1.1.0 (stable) or 1.1.0b1 (beta)."
+        )
+    return BUILD_NAMES.get(match.group(1))

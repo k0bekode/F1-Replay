@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pygame
 
-from f1_replay import display_version
+from f1_replay import build_name, display_version
 from f1_replay.ui.assets import resolve_asset
 from f1_replay.ui.components.button import Button, ButtonState
 from f1_replay.ui.components.video_background import LoopingVideoBackground
@@ -227,12 +227,19 @@ class MainMenuScreen:
         centre_x = surface.get_width() // 2
         version_size = max(12, round(16 * scale))
         version_font = self._get_font(version_size)
+        centre_y = offset_y + round(896 * scale)
         version = version_font.render(display_version(), True, (115, 118, 124))
+        name = build_name()
+        if name is None:
+            surface.blit(version, version.get_rect(center=(centre_x, centre_y)))
+            return
+        # "vb1.0.1 · FARINA": the version in grey, the nickname in its colour.
+        nickname = version_font.render(f"  ·  {name.nickname.upper()}", True, name.colour)
+        left = centre_x - (version.get_width() + nickname.get_width()) // 2
+        surface.blit(version, version.get_rect(midleft=(left, centre_y)))
         surface.blit(
-            version,
-            version.get_rect(
-                center=(centre_x, offset_y + round(896 * scale)),
-            ),
+            nickname,
+            nickname.get_rect(midleft=(left + version.get_width(), centre_y)),
         )
 
     def _get_font(self, font_size: int) -> pygame.font.Font:

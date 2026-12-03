@@ -1,7 +1,7 @@
 import pytest
 
 import f1_replay
-from f1_replay import display_version, release_tag
+from f1_replay import BUILD_NAMES, build_name, display_version, release_tag
 
 
 @pytest.mark.parametrize(
@@ -45,3 +45,35 @@ def test_main_branch_is_not_marked_lts() -> None:
 def test_current_version_has_a_valid_release_tag() -> None:
     assert release_tag().startswith(("v", "vb"))
     assert release_tag() == release_tag(f1_replay.__version__)
+
+
+@pytest.mark.parametrize(
+    ("version", "nickname"),
+    [
+        ("1.0.1b1", "Farina"),
+        ("1.0.2b1", "Villeneuve"),
+        ("1.0.2b2", "Villeneuve"),  # every beta of a release shares its name
+        ("1.0.3b1", "Hamilton"),
+        ("1.0.3", "Hamilton"),
+    ],
+)
+def test_build_name_gives_each_release_its_nickname(version: str, nickname: str) -> None:
+    name = build_name(version)
+    assert name is not None
+    assert name.nickname == nickname
+
+
+def test_each_build_has_its_own_colour() -> None:
+    colours = [name.colour for name in BUILD_NAMES.values()]
+    assert len(set(colours)) == len(colours)
+    assert all(0 <= channel <= 255 for colour in colours for channel in colour)
+
+
+def test_build_name_is_none_for_unnamed_releases() -> None:
+    assert build_name("1.0.0b1") is None
+    assert build_name("2.0.0") is None
+
+
+def test_build_name_rejects_versions_outside_the_scheme() -> None:
+    with pytest.raises(ValueError):
+        build_name("v1.0.1")

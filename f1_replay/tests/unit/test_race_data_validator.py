@@ -58,6 +58,15 @@ def test_descending_timestamps_per_driver_are_rejected(circuit: Circuit) -> None
     assert "ascending order" in result.error_message
 
 
+def test_equal_timestamps_across_drivers_are_accepted(circuit: Circuit) -> None:
+    samples = [
+        make_sample("VER", 1, 1.0, 100.0, 200.0, 150.0, 1),
+        make_sample("HAM", 1, 1.0, 110.0, 210.0, 150.0, 2),
+    ]
+
+    assert validate_race_samples(samples, circuit, driver_count=2).is_valid
+
+
 def make_sample(
     driver_id: str,
     lap_number: int,
