@@ -51,7 +51,7 @@ read legacy ``f1r.v1`` JSON files; this standalone package reads and writes
 
 from __future__ import annotations
 
-__version__ = "2.1.0.dev0"
+__version__ = "2.1.0"
 
 FORMAT_VERSION = "f1r.v2"
 FORMAT_REVISION = 0
