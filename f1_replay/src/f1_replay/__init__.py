@@ -21,7 +21,7 @@ LTS = False
 
 # The beta tester feedback form, opened by Settings > About > SEND FEEDBACK.
 # Leave empty to hide the button.
-FEEDBACK_FORM_URL = ""
+FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf09BTSeoq_Qb0ib8zTi19JoWhPaWUGei8m2_IYtSVQN3rVcA/viewform"
 
 _VERSION = re.compile(r"(\d+\.\d+\.\d+)(?:b(\d+))?")
 

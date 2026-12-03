@@ -33,7 +33,7 @@ The builds are not code-signed, so Windows and macOS warn the first time you ope
 ## Known issues
 - v1 files that contain repeated timestamps are accepted on import. When converted to v2, the repeats are dropped and the conversion says so.
 
-Found a bug or have an idea? Please use the beta feedback form.
+Found a bug or have an idea? **[Fill in the beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSf09BTSeoq_Qb0ib8zTi19JoWhPaWUGei8m2_IYtSVQN3rVcA/viewform)**. It takes about 15 minutes.
 
 ---
 

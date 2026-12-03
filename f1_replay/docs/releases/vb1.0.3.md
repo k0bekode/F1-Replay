@@ -17,7 +17,7 @@ Everything in Farina and Villeneuve, finished and polished. Hamilton is the most
   `f1-replay-db search --driver HAM --event-type SafetyCar`
 - **Race statistics:** average speed per driver, top speed on every lap, and race control events per session:
   `f1-replay-db stats --season 2024 --round 1 --driver HAM`
-- **Send feedback in one click** from **Settings → About**.
+- **Send feedback in one click** from **Settings → About**: it opens the beta feedback form.
 
 ## Fixed
 - A replay file that had been opened in code could not be saved again.
@@ -45,7 +45,7 @@ The builds are not code-signed, so Windows and macOS warn the first time you ope
 - The `f1r` package is not on PyPI yet. Install it from the repository for now.
 - Search and statistics are command-line only for now.
 
-Found a bug or have an idea? Please use the beta feedback form.
+Found a bug or have an idea? **[Fill in the beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSf09BTSeoq_Qb0ib8zTi19JoWhPaWUGei8m2_IYtSVQN3rVcA/viewform)**. It takes about 15 minutes.
 
 ---
 
