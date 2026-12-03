@@ -19,6 +19,10 @@ __version__ = "1.0.2b1"
 # stays v1.0.4, because tags cannot contain spaces. Leave False on main.
 LTS = False
 
+# The beta tester feedback form, opened by Settings > About > SEND FEEDBACK.
+# Leave empty to hide the button.
+FEEDBACK_FORM_URL = ""
+
 _VERSION = re.compile(r"(\d+\.\d+\.\d+)(?:b(\d+))?")
 
 

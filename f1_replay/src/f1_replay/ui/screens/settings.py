@@ -1,5 +1,6 @@
 """Settings screen with a looping video background."""
 
+import webbrowser
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from enum import Enum
@@ -8,7 +9,7 @@ from typing import ClassVar
 
 import pygame
 
-from f1_replay import build_name, display_version
+from f1_replay import FEEDBACK_FORM_URL, build_name, display_version
 from f1_replay.database.config import DatabaseConfig
 from f1_replay.database.connection import check_database_health
 from f1_replay.errors import (
@@ -64,6 +65,8 @@ class SettingsScreen:
     }
     _ACCOUNT_SIGN_IN_RECT = pygame.Rect(560, 620, 300, 54)
     _ACCOUNT_SIGN_OUT_RECT = pygame.Rect(890, 620, 300, 54)
+    # Inside the APPLICATION VERSION box on the About page.
+    _FEEDBACK_RECT = pygame.Rect(1450, 628, 280, 54)
 
     def __init__(
         self,
@@ -278,6 +281,8 @@ class SettingsScreen:
                 self._start_account_action("sign_in")
             if clicked == "sign_out_account":
                 self._start_account_action("sign_out")
+            if clicked == "send_feedback":
+                webbrowser.open(FEEDBACK_FORM_URL)
             if clicked == "browse_database":
                 self._browse_database_config()
             if clicked == "test_database":
@@ -764,6 +769,9 @@ class SettingsScreen:
             version_width = self._font(max(9, round(27 * scale))).size(display_version())[0]
             copy(f"·  {name.nickname.upper()}", 590 + round(version_width / scale) + 18,
                  652, width=600, size=27, colour=name.colour)
+        if FEEDBACK_FORM_URL:
+            self._settings_button(surface, self._FEEDBACK_RECT, "SEND FEEDBACK",
+                                  "send_feedback", scale, ox, oy)
         self._settings_pill(surface, (560, 730, 1200, 190), scale, ox, oy)
         copy("DATA AND STORAGE", 590, 749, size=22)
         copy("Historical session data is provided through FastF1.", 590, 790, size=20, colour=(205, 208, 216))
@@ -1024,6 +1032,12 @@ class SettingsScreen:
                 self._ACCOUNT_SIGN_OUT_RECT, window_size
             ).collidepoint(position):
                 return "sign_out_account"
+        if (
+            self.selected_section == SettingsSection.ABOUT
+            and FEEDBACK_FORM_URL
+            and self._transform_rect(self._FEEDBACK_RECT, window_size).collidepoint(position)
+        ):
+            return "send_feedback"
         if self.selected_section == SettingsSection.GENERAL and self._transform_rect(
             self._DB_BUTTON_RECT, window_size
         ).collidepoint(position):

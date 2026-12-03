@@ -337,3 +337,35 @@ def test_account_buttons_are_inactive_on_other_sections(tmp_path) -> None:
         assert screen._control_at(centre, (1280, 720)) is None
     finally:
         screen.close()
+
+
+def test_feedback_button_opens_form(shared_settings, monkeypatch) -> None:
+    import f1_replay.ui.screens.settings as settings_module
+
+    opened: list[str] = []
+    monkeypatch.setattr(settings_module, "FEEDBACK_FORM_URL", "https://forms.gle/test")
+    monkeypatch.setattr(settings_module.webbrowser, "open", opened.append)
+    shared_settings.selected_section = SettingsSection.ABOUT
+    centre = shared_settings._transform_rect(shared_settings._FEEDBACK_RECT, (1280, 720)).center
+    shared_settings.handle_event(
+        pygame.event.Event(pygame.MOUSEBUTTONUP, button=1, pos=centre), (1280, 720)
+    )
+    assert opened == ["https://forms.gle/test"]
+
+
+def test_feedback_button_hidden_without_url(shared_settings, monkeypatch) -> None:
+    import f1_replay.ui.screens.settings as settings_module
+
+    monkeypatch.setattr(settings_module, "FEEDBACK_FORM_URL", "")
+    shared_settings.selected_section = SettingsSection.ABOUT
+    centre = shared_settings._transform_rect(shared_settings._FEEDBACK_RECT, (1280, 720)).center
+    assert shared_settings._control_at(centre, (1280, 720)) is None
+
+
+def test_feedback_button_only_on_about(shared_settings, monkeypatch) -> None:
+    import f1_replay.ui.screens.settings as settings_module
+
+    monkeypatch.setattr(settings_module, "FEEDBACK_FORM_URL", "https://forms.gle/test")
+    shared_settings.selected_section = SettingsSection.GENERAL
+    centre = shared_settings._transform_rect(shared_settings._FEEDBACK_RECT, (1280, 720)).center
+    assert shared_settings._control_at(centre, (1280, 720)) != "send_feedback"
