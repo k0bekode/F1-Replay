@@ -67,6 +67,35 @@ def test_complete_replay_round_trip_is_idempotent() -> None:
     assert restored.sessions[0].circuit_geometry is not None
     assert len(restored.sessions[0].circuit_geometry.centre_line) > 100
 
+    # Searches (Objective 8.6, NEA tests 72-77) and aggregates (Objective 8.5).
+    from f1_replay.database.query_repository import QueryRepository
+
+    with database_read_transaction(config) as connection:
+        queries = QueryRepository(connection)
+        for filters in (
+            {"driver": "tst"}, {"driver": "Test Driver"}, {"circuit": "Test Circuit"},
+            {"circuit": "United Kingdom"}, {"race_name": "Test Grand"},
+            {"min_air_temp": 15.0, "max_air_temp": 25.0}, {"event_type": "flag"},
+            {"driver": "TST", "race_name": "Test"},
+        ):
+            found = queries.search_races(**filters)
+            assert [(r.season, r.round_number, r.session_type) for r in found] == [
+                (2024, 1, "race")
+            ], filters
+        for filters in (
+            {"driver": "ZZZ"}, {"circuit": "Monza"}, {"min_air_temp": 30.0},
+            {"event_type": "SafetyCar"}, {"race_name": "100%"},
+            {"driver": "TST", "circuit": "Monza"},
+        ):
+            assert queries.search_races(**filters) == (), filters
+        assert queries.average_speed_per_driver(2024, 1) == (
+            {"driver_code": "TST", "average_speed_kmh": 200.0},
+        )
+        assert queries.max_speed_per_lap(2024, 1, "tst") == (
+            {"lap_number": 1, "max_speed_kmh": 200.0},
+        )
+        assert queries.event_counts(2024, 1) == ({"session_type": "race", "event_count": 1},)
+
     # Later imports may update shared metadata, but must not rewrite history.
     with database_transaction(config) as connection:
         with connection.cursor() as cursor:
