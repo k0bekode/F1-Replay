@@ -2,6 +2,7 @@
 
 Directly satisfies NEA Section 3.1.11 Objective 11:
 - Test 100: Export .f1r file (format version, race metadata, driver metadata, ordered samples).
+  Export writes f1r.v2; the remaining v1 tests cover the legacy JSON reader.
 - Test 101: Reject wrong extension (.json, .csv, .txt, etc.).
 - Test 102: Reject malformed file (truncated JSON, missing mandatory sections).
 - Test 103: Validate imported telemetry (breaks each race validation rule separately).
@@ -10,13 +11,13 @@ Directly satisfies NEA Section 3.1.11 Objective 11:
 
 from __future__ import annotations
 
-import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+import f1r
 from f1_replay.errors import (
     F1RInvalidExtensionError,
     F1RMalformedFileError,
@@ -205,34 +206,30 @@ def test_export_f1r_inspect_version_metadata_and_ordered_samples(tmp_path: Path)
     assert result == export_path
     assert export_path.is_file()
 
-    payload = json.loads(export_path.read_text(encoding="utf-8"))
+    with f1r.open(export_path) as doc:
+        manifest = doc.manifest
 
-    # File version inspection
-    assert payload["format_version"] == "f1r.v1"
+        # File version inspection
+        assert manifest["format_version"] == "f1r.v2"
 
-    # Race metadata inspection
-    race_meta = payload["race_metadata"]
-    assert race_meta["race_name"] == "British Grand Prix"
-    assert race_meta["season"] == 2026
-    assert race_meta["round_number"] == 12
-    assert race_meta["session_type"] == "race"
-    assert race_meta["duration_seconds"] == 2.0
-    assert race_meta["lap_count"] == 52
+        # Race metadata inspection
+        assert manifest["event"] == {
+            "season": 2026, "round_number": 12, "event_name": "British Grand Prix",
+        }
+        race = doc.session("s0")
+        assert race.meta["scheduled_session"]["session_type"] == "race"
+        assert race.meta["duration_seconds"] == 2.0
+        assert race.meta["lap_count"] == 52
 
-    # Driver metadata inspection
-    drivers = payload["drivers"]
-    assert len(drivers) == 2
-    assert drivers[0]["driver_code"] == "VER"
-    assert drivers[0]["driver_name"] == "Max Verstappen"
-    assert drivers[1]["driver_code"] == "HAM"
-    assert drivers[1]["team"] == "Ferrari"
+        # Driver metadata inspection
+        assert race.driver_ids == ["VER", "HAM"]
+        assert race.driver("VER").meta["driver_name"] == "Max Verstappen"
+        assert race.driver("HAM").meta["team_name"] == "Ferrari"
 
-    # Ordered samples inspection
-    samples = payload["samples"]
-    assert len(samples) == 6
-    timestamps = [s["replay_timestamp"] for s in samples]
-    assert timestamps == sorted(timestamps)
-    assert timestamps == [0.0, 0.0, 1.0, 1.0, 2.0, 2.0]
+        # Ordered samples inspection (each driver's timeline is strictly increasing)
+        for code in ("VER", "HAM"):
+            timestamps, _ = race.driver(code).read("timestamp")
+            assert timestamps.tolist() == [0.0, 1.0, 2.0]
 
 
 # =========================================================================

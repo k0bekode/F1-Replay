@@ -35,3 +35,13 @@ page_6.png
 page_7.png
 Maths Functions.pdf
 Maths Functions.md
+video-scripts.md
+export_british_gp.py
+export_full.py
+
+# Random folders
+/Imported Downloads
+
+# Local F1R replay files and consolidated format reference
+*.f1r
+/docs/F1R_FORMAT.md

@@ -20,6 +20,10 @@ class F1RMalformedFileError(F1RFormatError):
     """Raised when a .f1r file contains invalid syntax, missing sections, or bad structure."""
 
 
+class F1RIntegrityError(F1RMalformedFileError):
+    """Raised when a part of an f1r.v2 package does not match its SHA-256 or size."""
+
+
 class F1RValidationError(F1RFormatError):
     """Raised when .f1r telemetry or circuit data fails validation rules."""
 

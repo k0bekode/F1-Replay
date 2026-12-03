@@ -1,10 +1,11 @@
 # Export Capabilities Summary
 
-> Current implementation: `f1r.v1`. The [v2 draft contract](docs/proposals/F1R_V2_DRAFT.md),
-> [field inventory](docs/proposals/F1R_FIELD_INVENTORY.md) and [evaluation plan](docs/proposals/F1R_V2_PLAN.md)
-> describe proposed work, not available v2 support. The current v1 export retains only
-> the first session of a weekend and a subset of replay fields; it is not a complete
-> backup of telemetry channels, events or circuit geometry.
+> Current implementation: **`f1r.v2`** — see [the format documentation](docs/F1R_FORMAT.md).
+> `export_f1r` writes a ZIP package with every session, all telemetry channels,
+> timing records, events, weather, circuit geometry, provenance and a SHA-256 for
+> every part. `import_f1r` reads v2 and still reads legacy `f1r.v1` JSON;
+> `convert_v1_to_v2` converts a v1 file. The v1 JSON layout below is kept for
+> reference only.
 
 The F1 replay system supports exporting data out of the application in two formats:
 

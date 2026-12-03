@@ -12,7 +12,7 @@ from typing import NamedTuple
 #
 # Betas are written "1.1.0b1" here because Python packaging requires that
 # form; release_tag() turns it into the project's vb tag.
-__version__ = "1.0.1b1"
+__version__ = "1.0.2b1"
 
 # True only on a release/<major>.<minor> branch chosen for long-term support.
 # The app then shows "LTS v1.0.4" instead of "v1.0.4". The git tag itself

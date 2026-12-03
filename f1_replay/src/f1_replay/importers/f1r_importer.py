@@ -13,6 +13,7 @@ from f1_replay.errors.f1r_errors import (
     F1RMalformedFileError,
     F1RValidationError,
 )
+from f1_replay.importers.f1r_v2_adapter import import_v2, is_v2_package
 from f1_replay.models.circuit import Circuit
 from f1_replay.models.replay_loading import (
     DriverReplaySample,
@@ -46,11 +47,14 @@ RACE_MANDATORY_KEYS = ("race_name", "season", "round_number")
 
 
 def import_f1r(path: str | Path, *, validate: bool = True) -> LoadedWeekendReplay:
-    """Read, parse, and validate a .f1r file, returning a LoadedWeekendReplay.
+    """Read, parse, and validate a .f1r file (v2 package or legacy v1 JSON).
 
     Raises:
         F1RInvalidExtensionError: If the file does not have a .f1r extension.
-        F1RMalformedFileError: If the file contains invalid JSON or missing sections.
+        F1RMalformedFileError: If the file is corrupt, truncated, an unsupported
+            version, or has missing sections.
+        F1RIntegrityError: If a v2 part does not match its SHA-256 (a subclass of
+            F1RMalformedFileError).
         F1RValidationError: If the telemetry or race data fails domain validation.
         FileNotFoundError: If the file does not exist.
     """
@@ -63,12 +67,24 @@ def import_f1r(path: str | Path, *, validate: bool = True) -> LoadedWeekendRepla
     if not target_path.is_file():
         raise FileNotFoundError(f"File not found: {target_path}")
 
-    content = target_path.read_text(encoding="utf-8")
+    # f1r.v2 is a ZIP package; anything else is read as legacy f1r.v1 JSON.
+    if is_v2_package(target_path):
+        return import_v2(target_path, validate=validate)
+
+    try:
+        content = target_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as err:
+        raise F1RMalformedFileError(f"Corrupt .f1r file (not UTF-8 JSON): {err}") from err
     try:
         payload = json.loads(content)
     except json.JSONDecodeError as err:
         raise F1RMalformedFileError(f"Corrupt or truncated .f1r file: {err}") from err
 
+    if isinstance(payload, dict) and payload.get("format_version") == "f1r.v2":
+        raise F1RMalformedFileError(
+            "This file says it is f1r.v2 but is JSON. f1r.v2 files are ZIP packages; "
+            "only f1r.v1 files are JSON."
+        )
     return f1r_dict_to_session(payload, validate=validate)
 
 

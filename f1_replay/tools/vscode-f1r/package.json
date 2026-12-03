@@ -1,0 +1,76 @@
+{
+	"name": "f1r-syntax",
+	"displayName": ".f1r F1 Replay Preview & Icon",
+	"description": "Read-only preview of .f1r v2 race replay files (event, sessions, drivers, channels, provenance and a SHA-256 check of every part), with the F1 Replay file icon. Legacy f1r.v1 JSON files keep syntax highlighting.",
+	"version": "2.0.0",
+	"publisher": "kobbie",
+	"license": "Apache-2.0",
+	"private": true,
+	"icon": "icons/f1-logo.png",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Data Science",
+		"Visualization"
+	],
+	"keywords": [
+		"f1r",
+		"f1 replay",
+		"telemetry",
+		"race replay"
+	],
+	"main": "./src/extension.js",
+	"activationEvents": [
+		"onCustomEditor:f1r.preview"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		},
+		"virtualWorkspaces": false
+	},
+	"contributes": {
+		"customEditors": [
+			{
+				"viewType": "f1r.preview",
+				"displayName": "F1 Replay preview",
+				"selector": [
+					{
+						"filenamePattern": "*.f1r"
+					}
+				],
+				"priority": "default"
+			}
+		],
+		"languages": [
+			{
+				"id": "f1r",
+				"aliases": [
+					"F1 Replay",
+					"f1r"
+				],
+				"extensions": [
+					".f1r"
+				],
+				"configuration": "./language-configuration.json",
+				"icon": {
+					"light": "./icons/f1-logo.png",
+					"dark": "./icons/f1-logo.png"
+				}
+			}
+		],
+		"grammars": [
+			{
+				"language": "f1r",
+				"scopeName": "source.f1r",
+				"path": "./syntaxes/f1r.tmLanguage.json"
+			}
+		]
+	},
+	"scripts": {
+		"test": "node --test test/*.test.js",
+		"package": "python package_vsix.py"
+	}
+}

@@ -8,6 +8,7 @@ from f1_replay.errors.database import (
 )
 from f1_replay.errors.f1r_errors import (
     F1RFormatError,
+    F1RIntegrityError,
     F1RInvalidExtensionError,
     F1RMalformedFileError,
     F1RValidationError,
@@ -20,6 +21,7 @@ __all__ = [
     "DatabaseError",
     "DatabaseOperationError",
     "F1RFormatError",
+    "F1RIntegrityError",
     "F1RInvalidExtensionError",
     "F1RMalformedFileError",
     "F1RValidationError",
