@@ -2,7 +2,7 @@
 
 Run from f1_replay/:  .venv/Scripts/python.exe tools/vscode-f1r/test/make_fixtures.py
 
-All fixtures are SYNTHETIC (built from tests/f1r_package/conftest.py).
+All fixtures are SYNTHETIC (built from packages/f1r/tests/conftest.py).
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "tests" / "f1r_package"))
+sys.path.insert(0, str(ROOT / "packages" / "f1r" / "src"))
+sys.path.insert(0, str(ROOT / "packages" / "f1r" / "tests"))
 
 from conftest import build_sample_document
 

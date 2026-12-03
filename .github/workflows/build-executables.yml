@@ -61,7 +61,7 @@ jobs:
 
       - name: Install build dependencies
         working-directory: f1_replay
-        run: python -m pip install -e ".[packaging]"
+        run: python -m pip install -e ./packages/f1r -e ".[packaging]"
 
       - name: Build executable
         working-directory: f1_replay

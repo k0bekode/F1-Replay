@@ -28,7 +28,7 @@ if sys.platform == "win32":
 
 a = Analysis(
     [str(project_root / "src" / "f1_replay" / "__main__.py")],
-    pathex=[str(project_root / "src")],
+    pathex=[str(project_root / "src"), str(project_root / "packages" / "f1r" / "src")],
     binaries=[],
     datas=datas,
     hiddenimports=[
