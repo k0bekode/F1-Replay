@@ -18,6 +18,10 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 
+[project.urls]
+Homepage = "https://github.com/k0bekode/F1-Replay"
+Source = "https://github.com/k0bekode/F1-Replay/tree/main/f1_replay/packages/f1r"
+
 [project.optional-dependencies]
 pandas = ["pandas>=2.0"]
 dev = ["pytest>=8.0"]

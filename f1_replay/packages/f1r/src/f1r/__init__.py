@@ -67,6 +67,7 @@ from f1r.document import (
 )
 from f1r.friendly import Driver, Replay, Session, load, save
 from f1r.reader import F1RFile, Limits, open, read_document
+from f1r.summary import info
 from f1r.writer import write_document
 
 __all__ = [
@@ -84,6 +85,7 @@ __all__ = [
     "Replay",
     "Session",
     "__version__",
+    "info",
     "load",
     "open",
     "read_document",
