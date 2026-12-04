@@ -11,6 +11,68 @@ release workflow copies that section into the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+- Working docs and the NEA write-up are no longer tracked; only
+  `f1_replay/docs/proposals` and `f1_replay/docs/releases` stay in the repository.
+  Acknowledgements moved to `f1_replay/ACKNOWLEDGEMENTS.md`.
+
+## [vb1.0.3] - 2026-12-04
+
+Hamilton. Release notes: `f1_replay/docs/releases/vb1.0.3.md`.
+
+### Added
+- `import f1r`: `f1r.load` and `f1r.save`, with `Replay`, `Session` and
+  `Driver` objects. Missing samples come back masked, never as 0.
+- `to_pandas()` on sessions and drivers (optional `f1r[pandas]` extra).
+- `f1r info` and `f1r verify` on the command line.
+- `f1-replay-db search`: find saved races by driver, circuit or country, race
+  name, air temperature range or race control event. Filters are
+  parameterised and combined with AND.
+- `f1-replay-db stats`: average speed per driver, top speed per lap and race
+  control events per session.
+- **Send feedback** button in **Settings → About**, which opens the beta form.
+
+### Changed
+- The `f1r` package moved to `f1_replay/packages/f1r` and installs on its own
+  (`pip install -e f1_replay/packages/f1r`). The app depends on `f1r>=2.1,<3`.
+- Tagged releases are saved as drafts until they are published by hand.
+
+### Fixed
+- A document returned by `f1r.read_document` could not be written again.
+- Two track geometry tests failed under pytest 9.
+
+## [vb1.0.2] - 2026-12-04
+
+Villeneuve. Release notes: `f1_replay/docs/releases/vb1.0.2.md`.
+
+### Added
+- `.f1r` v2 format (`f1r.v2`). A v2 file is a ZIP package with a JSON manifest and
+  typed NumPy columns for every telemetry channel. It keeps every session of a
+  weekend, plus timing records, events, weather, tyres, pit visits, circuit
+  geometry and provenance (including whether the data is synthetic), with a
+  SHA-256 for every part. A reader can load one driver's channel without
+  decoding the rest. Missing values stay missing instead of becoming 0 or 1.
+  On a synthetic 20-driver race, v2 files were about 36 times smaller than v1
+  (4.2 MiB against 152 MiB) and loaded about 3.5 times faster.
+- Standalone `f1r` Python package (needs only NumPy) for reading and writing
+  v2 files without the rest of the app.
+- `convert_v1_to_v2` turns a v1 file into v2 and lists what v1 could not hold.
+- `tools/f1r_size_check.py` compares v1 and v2 size and load time on synthetic data.
+- VS Code extension that previews what is inside an `.f1r` file.
+
+### Changed
+- `export_f1r` now writes v2. Exporting a single session needs
+  `event=(season, round_number, event_name)` instead of assuming 2026, round 1.
+  `import_f1r` detects v2 automatically and still imports v1 files unchanged.
+
+## [vb1.0.1] - 2026-12-04
+
+Farina. Release notes: `f1_replay/docs/releases/vb1.0.1.md`.
+
+### Added
+- Build nicknames: the main menu and **Settings → About** show the build's
+  name in its colour (Farina, Villeneuve, Hamilton).
+
 ## [vb1.0.0] - 2026-11-24
 
 First beta of F1 Replay 1.0.0, with desktop builds for Windows, macOS and

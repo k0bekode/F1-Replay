@@ -12,7 +12,7 @@ It does not cover, and grants no rights to:
 - Race and timing data obtained through FastF1. That data needs the user's
   own F1 TV subscription and is for personal, non-commercial use only.
 - Third-party assets, which keep their own licences. Sources and licences are
-  listed in f1_replay/docs/ACKNOWLEDGEMENTS.md, and the track artwork licence
+  listed in f1_replay/ACKNOWLEDGEMENTS.md, and the track artwork licence
   is kept with the assets.
 
 Third-party Python packages bundled in the desktop builds keep their own

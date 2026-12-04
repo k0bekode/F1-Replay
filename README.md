@@ -47,7 +47,7 @@ Race-control and track-status data can mark Safety Car and Virtual Safety Car pe
 3. Prepared telemetry, timing, weather and event data are converted into the app's replay models.
 4. The replay controller supplies a consistent snapshot for the selected time to the track, timing tower and Driver View.
 
-See the [component guide](f1_replay/docs/COMPONENTS.md) and [loading pipeline](f1_replay/F1_REPLAY_LOADING_PIPELINE.md) for more detail.
+See the [loading pipeline](f1_replay/F1_REPLAY_LOADING_PIPELINE.md) and [system analysis](f1_replay/F1_REPLAY_SYSTEM_ANALYSIS.md) for more detail.
 
 ## Technical details
 
@@ -55,7 +55,51 @@ See the [component guide](f1_replay/docs/COMPONENTS.md) and [loading pipeline](f
 - FastF1 supplies recorded event/session data. An F1 account with an F1 TV subscription is required to download data.
 - PostgreSQL can store saved replays and session history; it is not required for the timing-tower sample preview.
 - Prepared session caches are stored locally. The database, cache and replay pipeline are described in the [system analysis](f1_replay/F1_REPLAY_SYSTEM_ANALYSIS.md).
-- `.f1r` replay export/import and generated-track JSON export are available in the Python package; see [export capabilities](f1_replay/F1_REPLAY_EXPORT_CAPABILITIES.md).
+- Replays export to `.f1r` v2 files: a ZIP of NumPy columns and a JSON manifest, with a SHA-256 check for every part. Older v1 files still import. See [export capabilities](f1_replay/F1_REPLAY_EXPORT_CAPABILITIES.md).
+- The standalone [`f1r` package](f1_replay/packages/f1r/README.md) reads and writes `.f1r` files with only NumPy.
+
+## Beta builds
+
+Three beta builds are on the [Releases page](https://github.com/k0bekode/F1-Replay/releases), each named after a great Formula 1 debut:
+
+| Build | Name | What it adds |
+|---|---|---|
+| [vb1.0.1](f1_replay/docs/releases/vb1.0.1.md) | Farina | The core replay, plus the build name in the menu and Settings → About |
+| [vb1.0.2](f1_replay/docs/releases/vb1.0.2.md) | Villeneuve | `.f1r` v2: replay files about 36× smaller and 3.5× faster to load |
+| [vb1.0.3](f1_replay/docs/releases/vb1.0.3.md) | Hamilton | `import f1r`, saved-race search and statistics, and a Send feedback button |
+
+Each release has Windows, macOS and Linux downloads. The builds are not code-signed, so Windows and macOS warn the first time you open them. Feedback goes through the [beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSf09BTSeoq_Qb0ib8zTi19JoWhPaWUGei8m2_IYtSVQN3rVcA/viewform), which also opens from **Settings → About → Send feedback**.
+
+## Use replays in your own Python
+
+Exported `.f1r` files can be opened without the app. The package is installed with the app; to install it on its own, from the repository root:
+
+```powershell
+pip install -e ./f1_replay/packages/f1r
+```
+
+```python
+import f1r
+
+replay = f1r.load("race.f1r")
+race = replay["race"]
+race["VER"].speed_kmh       # NumPy array; missing samples are masked
+race.to_pandas()            # needs f1r[pandas]
+```
+
+`f1r info race.f1r` and `f1r verify race.f1r` work on the command line. The [package README](f1_replay/packages/f1r/README.md) lists every channel.
+
+## Search and statistics
+
+With PostgreSQL set up, `f1-replay-db` can search saved races and summarise them. Run it from `f1_replay` with the virtual environment active:
+
+```powershell
+f1-replay-db search --driver HAM --event-type SafetyCar
+f1-replay-db search --circuit Monza --min-temp 25
+f1-replay-db stats --season 2024 --round 1 --driver HAM
+```
+
+Search filters are driver, circuit or country, race name, air temperature range and race control event; every filter given must match. `stats` shows average speed per driver, top speed per lap for one driver, and race control events per session.
 
 ## Qualifying Session Support (in development)
 
@@ -76,7 +120,7 @@ From PowerShell, clone the repository and install the app with its development/t
 git clone https://github.com/k0bekode/F1-Replay.git
 Set-Location .\F1-Replay\f1_replay
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e .\packages\f1r -e ".[dev]"
 .\.venv\Scripts\python.exe -m f1_replay
 ```
 
@@ -112,23 +156,42 @@ Choose an event with qualifying data and select the qualifying replay option. Th
 
 ## File Structure
 
-The repository contains 1,368 tracked files. Expand a folder to see its contents.
+The repository contains 1,395 tracked files. Expand a folder to see its contents.
 
 **Root files**
 
 ```text
 .gitignore
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+LICENSE
 Maths Function.md
-Maths Functions.pdf
+NOTICE
 README.md
-page_1.png
-page_2.png
-page_3.png
-page_4.png
-page_5.png
-page_6.png
-page_7.png
+RELEASING.md
+SECURITY.md
 ```
+
+<details>
+<summary><code>.github/</code> · 8 files</summary>
+
+```text
+.github/
+├── ISSUE_TEMPLATE/
+│   ├── bug_report.yml
+│   ├── config.yml
+│   └── feature_request.yml
+├── rulesets/
+│   ├── protect-branches.json
+│   └── protect-release-tags.json
+├── workflows/
+│   └── build-executables.yml
+├── CODEOWNERS
+└── PULL_REQUEST_TEMPLATE.md
+```
+
+</details>
 
 <details>
 <summary><code>.vscode/</code> · 1 files</summary>
@@ -141,7 +204,7 @@ page_7.png
 </details>
 
 <details>
-<summary><code>assets/</code> · 1,007 files</summary>
+<summary><code>assets/</code> · 1,009 files</summary>
 
 ```text
 assets/
@@ -290,6 +353,9 @@ assets/
 │   ├── Formula1 Display-Regular.ttf
 │   ├── gauge.ttf
 │   └── Position.ttf
+├── Gif/
+│   ├── Driver.gif
+│   └── Flag.gif
 ├── icons/
 │   ├── _original_f1/
 │   │   ├── arrow-left.png
@@ -1271,7 +1337,7 @@ database/
 </details>
 
 <details>
-<summary><code>f1_replay/</code> · 287 files</summary>
+<summary><code>f1_replay/</code> · 344 files</summary>
 
 ```text
 f1_replay/
@@ -1291,8 +1357,48 @@ f1_replay/
 │       ├── wheel-animation-frame.png
 │       └── wheel-animation.gif
 ├── docs/
-│   ├── ACKNOWLEDGEMENTS.md
-│   └── COMPONENTS.md
+│   ├── proposals/
+│   │   ├── F1R_FIELD_INVENTORY.md
+│   │   ├── F1R_V2_DRAFT.md
+│   │   └── F1R_V2_PLAN.md
+│   └── releases/
+│       ├── banners/
+│       │   ├── vb1.0.1-farina.webp
+│       │   ├── vb1.0.2-villeneuve.webp
+│       │   └── vb1.0.3-hamilton.webp
+│       ├── vb1.0.1.md
+│       ├── vb1.0.2.md
+│       └── vb1.0.3.md
+├── packages/
+│   └── f1r/
+│       ├── src/
+│       │   └── f1r/
+│       │       ├── __init__.py
+│       │       ├── __main__.py
+│       │       ├── checks.py
+│       │       ├── document.py
+│       │       ├── errors.py
+│       │       ├── friendly.py
+│       │       ├── manifest.py
+│       │       ├── reader.py
+│       │       ├── registry.py
+│       │       ├── schema.py
+│       │       ├── summary.py
+│       │       └── writer.py
+│       ├── tests/
+│       │   ├── conftest.py
+│       │   ├── test_f1r_boundary.py
+│       │   ├── test_f1r_hostile.py
+│       │   ├── test_f1r_reader.py
+│       │   ├── test_f1r_registry.py
+│       │   ├── test_f1r_review_fixes.py
+│       │   ├── test_f1r_writer.py
+│       │   ├── test_friendly.py
+│       │   ├── test_pandas.py
+│       │   └── test_summary_cli.py
+│       ├── LICENSE
+│       ├── pyproject.toml
+│       └── README.md
 ├── schemas/
 │   └── f1r.schema.json
 ├── src/
@@ -1329,12 +1435,14 @@ f1_replay/
 │       ├── export/
 │       │   ├── __init__.py
 │       │   ├── f1r_export.py
+│       │   ├── f1r_v2_adapter.py
 │       │   └── track_json.py
 │       ├── importers/
 │       │   ├── __init__.py
 │       │   ├── circuit_geometry.py
 │       │   ├── database_first_replay_loader.py
 │       │   ├── f1r_importer.py
+│       │   ├── f1r_v2_adapter.py
 │       │   ├── fastf1_access.py
 │       │   ├── race_catalog.py
 │       │   ├── race_details.py
@@ -1515,6 +1623,7 @@ f1_replay/
 │   ├── integration/
 │   │   └── test_postgresql_replay_round_trip.py
 │   ├── unit/
+│   │   ├── f1r_v2_fixtures.py
 │   │   ├── test_app_settings.py
 │   │   ├── test_back_button.py
 │   │   ├── test_boundary_builder.py
@@ -1539,11 +1648,15 @@ f1_replay/
 │   │   ├── test_driver_view.py
 │   │   ├── test_driver_view_adapter.py
 │   │   ├── test_f1r_format.py
+│   │   ├── test_f1r_v1_conversion.py
+│   │   ├── test_f1r_v2_export.py
+│   │   ├── test_f1r_v2_import.py
 │   │   ├── test_fastf1_access.py
 │   │   ├── test_live_sector_timing.py
 │   │   ├── test_loading_words.py
 │   │   ├── test_main_menu.py
 │   │   ├── test_p1_race_states.py
+│   │   ├── test_query_repository.py
 │   │   ├── test_race_catalog.py
 │   │   ├── test_race_data_validator.py
 │   │   ├── test_race_details.py
@@ -1584,70 +1697,43 @@ f1_replay/
 │   │   ├── test_track_layouts.py
 │   │   ├── test_track_viewport.py
 │   │   ├── test_vector_math.py
+│   │   ├── test_version.py
 │   │   ├── test_video_background.py
 │   │   └── test_wheel_animation.py
 │   └── README.md
+├── tools/
+│   ├── vscode-f1r/
+│   │   ├── icons/
+│   │   │   └── f1-logo.png
+│   │   ├── src/
+│   │   │   ├── extension.js
+│   │   │   ├── f1rReader.js
+│   │   │   ├── render.js
+│   │   │   └── zip.js
+│   │   ├── syntaxes/
+│   │   │   └── f1r.tmLanguage.json
+│   │   ├── test/
+│   │   │   ├── f1rReader.test.js
+│   │   │   ├── make_fixtures.py
+│   │   │   └── render.test.js
+│   │   ├── CHANGELOG.md
+│   │   ├── language-configuration.json
+│   │   ├── package.json
+│   │   ├── package_vsix.py
+│   │   └── readme.md
+│   └── f1r_size_check.py
 ├── .env.example
 ├── .gitignore
+├── ACKNOWLEDGEMENTS.md
 ├── export_british_gp.py
 ├── export_full.py
+├── f1_replay.spec
 ├── F1_REPLAY_EXPORT_CAPABILITIES.md
 ├── F1_REPLAY_LOADING_PIPELINE.md
 ├── F1_REPLAY_SYSTEM_ANALYSIS.md
 ├── pyproject.toml
 ├── README.md
 └── requirements.txt
-```
-
-</details>
-
-<details>
-<summary><code>nea_docs/</code> · 39 files</summary>
-
-```text
-nea_docs/
-└── writeup/
-    └── current/
-        ├── extracted_images/
-        │   ├── contact-sheet-1.jpg
-        │   ├── contact-sheet-2.jpg
-        │   ├── contact-sheet-3.jpg
-        │   ├── image1.png
-        │   ├── image10.png
-        │   ├── image11.png
-        │   ├── image12.png
-        │   ├── image13.png
-        │   ├── image14.png
-        │   ├── image15.png
-        │   ├── image16.png
-        │   ├── image17.png
-        │   ├── image18.png
-        │   ├── image19.png
-        │   ├── image2.jpeg
-        │   ├── image20.png
-        │   ├── image21.png
-        │   ├── image22.png
-        │   ├── image23.png
-        │   ├── image24.png
-        │   ├── image25.png
-        │   ├── image26.png
-        │   ├── image27.png
-        │   ├── image28.png
-        │   ├── image29.png
-        │   ├── image3.png
-        │   ├── image30.png
-        │   ├── image31.png
-        │   ├── image32.png
-        │   ├── image33.png
-        │   ├── image4.png
-        │   ├── image5.png
-        │   ├── image6.png
-        │   ├── image7.png
-        │   ├── image8.png
-        │   ├── image9.png
-        │   ├── index.html
-        │   └── manifest.json
-        └── 14348_7571-C_0000_WriteUp_Kobbie_Addai_Korsah.docx
 ```
 
 </details>
@@ -1662,7 +1748,7 @@ For code changes, start with the [Driver View graph](f1_replay/src/f1_replay/ui/
 
 ## Customization
 
-Use the application's **Settings** screen for available account and database options. Visual assets live under `assets`; the asset folders and licensing notes are documented in [assets/README.md](assets/README.md) and [the acknowledgements](f1_replay/docs/ACKNOWLEDGEMENTS.md). Keep asset paths and filenames consistent with the code that loads them.
+Use the application's **Settings** screen for available account and database options. Visual assets live under `assets`; the asset folders and licensing notes are documented in [assets/README.md](assets/README.md) and [the acknowledgements](f1_replay/ACKNOWLEDGEMENTS.md). Keep asset paths and filenames consistent with the code that loads them.
 
 ## Contributing
 
@@ -1677,7 +1763,8 @@ If you plan to contribute through GitHub, describe the change and how it was tes
 ## Known Issues
 
 - Practice session replay is not currently supported.
-- Online catalogue merging is incomplete; see the limitations in the [component guide](f1_replay/docs/COMPONENTS.md).
+- Online catalogue merging is incomplete.
+- Search and statistics are command-line only, and the `f1r` package is not on PyPI yet.
 - Replay details depend on provider data quality and availability.
 - The 2026 3D cars are team model presentations; their baked-in livery numbers and tyre markings do not change to match replay telemetry.
 
@@ -1685,7 +1772,7 @@ If you plan to contribute through GitHub, describe the change and how it was tes
 
 F1 Replay's source code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for what the licence does not cover.
 
-The licence covers the code only. It grants no rights to Formula 1, F1, FIA or F1 TV names and logos, to team and driver names, or to race data obtained through FastF1. Third-party assets keep their own licences: sources are listed in [f1_replay/docs/ACKNOWLEDGEMENTS.md](f1_replay/docs/ACKNOWLEDGEMENTS.md), and the track artwork's licence is kept with the assets.
+The licence covers the code only. It grants no rights to Formula 1, F1, FIA or F1 TV names and logos, to team and driver names, or to race data obtained through FastF1. Third-party assets keep their own licences: sources are listed in [f1_replay/ACKNOWLEDGEMENTS.md](f1_replay/ACKNOWLEDGEMENTS.md), and the track artwork's licence is kept with the assets.
 
 Contributions are accepted under the same licence; see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
@@ -1713,9 +1800,11 @@ The following design references are kept with the project:
 
 ## Further reading
 
-- [Component guide](f1_replay/docs/COMPONENTS.md)
 - [Loading pipeline](f1_replay/F1_REPLAY_LOADING_PIPELINE.md)
 - [System analysis](f1_replay/F1_REPLAY_SYSTEM_ANALYSIS.md)
 - [Export capabilities](f1_replay/F1_REPLAY_EXPORT_CAPABILITIES.md)
 - [Tests](f1_replay/tests/README.md)
-- [Sources and acknowledgements](f1_replay/docs/ACKNOWLEDGEMENTS.md)
+- [`f1r` package](f1_replay/packages/f1r/README.md)
+- [Changelog](CHANGELOG.md)
+- [Release notes](f1_replay/docs/releases/)
+- [Sources and acknowledgements](f1_replay/ACKNOWLEDGEMENTS.md)

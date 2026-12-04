@@ -93,8 +93,31 @@ previous major becomes the LTS line (for example `1.4` when `2.0.0` ships).
    ```
 
 The **Build executables** workflow checks that the tag matches `release_tag()`,
-builds Windows, macOS and Linux, and publishes the GitHub release with that
-changelog section as its notes.
+builds Windows, macOS and Linux, and saves a **draft** GitHub release with that
+changelog section as its notes. Nothing is public until a maintainer checks the
+draft and presses **Publish release** (or runs
+`gh release edit vb1.1.0 --draft=false`).
+
+Longer release notes, with a banner, can be kept in
+`f1_replay/docs/releases/<tag>.md` and pasted over the draft's notes:
+
+```powershell
+gh release edit vb1.1.0 --notes-file f1_replay/docs/releases/vb1.1.0.md
+```
+
+### Keeping old versions
+
+Before `__version__` moves on, the commit of the version being replaced gets a
+branch named `vb/X.Y.Z` (or `v/X.Y.Z` for stable), for example `vb/1.0.2`.
+`main` always holds the newest version. The slash keeps branch names apart from
+the `vbX.Y.Z` tags.
+
+### Build names
+
+Betas can have a nickname and colour, set in `BUILD_NAMES` in
+`src/f1_replay/__init__.py`. The main menu and **Settings → About** show it
+next to the version. The 1.0 betas are vb1.0.1 Farina, vb1.0.2 Villeneuve and
+vb1.0.3 Hamilton.
 
 For an LTS release, push the branch instead of `main`:
 

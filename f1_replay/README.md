@@ -1,6 +1,6 @@
 # Running F1 Replay
 
-F1 Replay prepares recorded Formula 1 sessions and displays a controllable replay with timing, driver information and circuit geometry. It can reuse sessions saved in PostgreSQL. Updated 16 November 2026.
+F1 Replay prepares recorded Formula 1 sessions and displays a controllable replay with timing, driver information and circuit geometry. It can reuse sessions saved in PostgreSQL. Updated 4 December 2026. The current build is vb1.0.3 Hamilton.
 
 ## Run the existing installation
 
@@ -8,7 +8,7 @@ Open PowerShell and run:
 
 ```powershell
 Set-Location 'D:\Users\Kobbie\Documents\Education\Computer Science NEA\f1_replay'
-$env:PYTHONPATH = Join-Path (Get-Location) 'src'
+$env:PYTHONPATH = (Join-Path (Get-Location) 'src') + ';' + (Join-Path (Get-Location) 'packages\f1r\src')
 & '.\.venv\Scripts\python.exe' -m f1_replay
 ```
 
@@ -67,13 +67,38 @@ For an existing configured database that needs schema updates, the command is:
 
 Use `doctor` first. `bootstrap` is a separate initial setup operation and is not needed every time the replay starts.
 
+## Search saved races and see statistics
+
+`search` finds saved races. Every filter given must match, and at least one is needed:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m f1_replay.database.cli search --project-folder '..' --driver HAM --event-type SafetyCar
+& '.\.venv\Scripts\python.exe' -m f1_replay.database.cli search --project-folder '..' --circuit Monza --min-temp 20 --max-temp 30
+```
+
+The filters are `--driver` (code or name), `--circuit` (circuit or country), `--race-name`, `--min-temp` / `--max-temp` (air temperature in °C) and `--event-type` (race control category or flag). Only fully saved sessions are searched.
+
+`stats` summarises one weekend: average speed per driver, race control events per session, and with `--driver`, top speed on each lap:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m f1_replay.database.cli stats --project-folder '..' --season 2024 --round 1 --driver HAM
+```
+
+## Use `.f1r` files in Python
+
+The `f1r` package in `packages/f1r` reads and writes exported replay files and needs only NumPy. `import f1r`, then `f1r.load("race.f1r")`; see [its README](packages/f1r/README.md). It has its own tests:
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m pytest packages/f1r -q
+```
+
 ## Run the tests
 
 ```powershell
 & '.\.venv\Scripts\python.exe' -m pytest -q
 ```
 
-The suite has 852 tests. The real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database. A full run takes around five minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
+The suite has 913 tests; 912 run and the real PostgreSQL integration test is skipped unless explicitly enabled for a disposable test database (`F1_REPLAY_TEST_DATABASE=1`). A full run takes around five minutes. The ordinary test command does not prove a live provider download works, because it does not use your F1 sign-in.
 
 ## Install on another machine
 
@@ -81,7 +106,7 @@ Use Python 3.12 or newer, create a new environment in this folder and install th
 
 ```powershell
 python -m venv .venv
-& '.\.venv\Scripts\python.exe' -m pip install -e ".[dev]"
+& '.\.venv\Scripts\python.exe' -m pip install -e .\packages\f1r -e ".[dev]"
 ```
 
 The `assets` and `data` folders sit next to this one and are included in the repository, so a clone already has the layout the app expects: `assets`, `data`, `database`, `f1_replay`. Configure PostgreSQL for that machine if saved replay features are required. Do not copy a local password-containing configuration into a shared submission.
@@ -95,7 +120,7 @@ On Windows, macOS or Linux, run:
 
 ```powershell
 cd f1_replay
-python -m pip install -e ".[packaging]"
+python -m pip install -e ./packages/f1r -e ".[packaging]"
 python -m PyInstaller f1_replay.spec --noconfirm --clean
 ```
 
@@ -108,22 +133,25 @@ The build is written to `f1_replay/dist/F1 Replay`:
 The GitHub Actions workflow in `.github/workflows/build-executables.yml` builds
 all three native packages on their corresponding runners. Run it by hand with
 **Actions > Build executables > Run workflow** to get test builds (kept as
-workflow artifacts, nothing published), or push a version tag to publish a
+workflow artifacts, nothing published), or push a version tag to build a draft
 release (below).
 
 ## Versions and releases
 
 The version number lives in one place, `__version__` in
 `src/f1_replay/__init__.py`; `pyproject.toml`, the main menu and Settings read
-it from there. Releases are published by pushing a tag: `v1.1.0` for a stable
-release, `vb1.1.0` for the first beta of 1.1.0 and `vb1.1.0.2` for the second. The rules for what counts as a patch, minor or
+it from there. Releases are built by pushing a tag: `v1.1.0` for a stable
+release, `vb1.1.0` for the first beta of 1.1.0 and `vb1.1.0.2` for the second. The
+workflow saves each one as a draft to check before publishing. Old versions are
+kept on `vb/X.Y.Z` branches; `main` holds the newest. The rules for what counts as a patch, minor or
 major version, and for the beta, current and LTS channels, are in
 [RELEASING.md](../RELEASING.md). To contribute a change, see
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Documentation
 
-- [Components](docs/COMPONENTS.md): module responsibilities, UI screens, F1 sign-in and known limits.
-- [Acknowledgements](docs/ACKNOWLEDGEMENTS.md): sources, licences and assistance.
+- [Acknowledgements](ACKNOWLEDGEMENTS.md): sources, licences and assistance.
+- [Release notes](docs/releases/) for each beta, and the [changelog](../CHANGELOG.md).
+- [`f1r` package](packages/f1r/README.md): reading `.f1r` files in your own code.
 - [System analysis](F1_REPLAY_SYSTEM_ANALYSIS.md), [loading pipeline](F1_REPLAY_LOADING_PIPELINE.md) and [export capabilities](F1_REPLAY_EXPORT_CAPABILITIES.md): how the data flows.
 - [Tests](tests/README.md): how to run and filter the tests.

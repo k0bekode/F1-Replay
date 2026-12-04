@@ -1,6 +1,7 @@
 # Export Capabilities Summary
 
-> Current implementation: **`f1r.v2`** — see [the format documentation](docs/F1R_FORMAT.md).
+> Current implementation: **`f1r.v2`**, read and written by the [`f1r` package](packages/f1r/README.md)
+> (`import f1r; f1r.load(path)`); the manifest schema is in `schemas/f1r.schema.json`.
 > `export_f1r` writes a ZIP package with every session, all telemetry channels,
 > timing records, events, weather, circuit geometry, provenance and a SHA-256 for
 > every part. `import_f1r` reads v2 and still reads legacy `f1r.v1` JSON;

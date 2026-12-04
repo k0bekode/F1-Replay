@@ -18,6 +18,12 @@ pip install f1r
 pip install f1r[pandas]     # if you want DataFrames
 ```
 
+Until it is on PyPI, install it from a clone of F1 Replay:
+
+```
+pip install -e f1_replay/packages/f1r
+```
+
 ## Quick start
 
 ```python

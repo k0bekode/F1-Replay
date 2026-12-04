@@ -11,7 +11,7 @@ A VS Code extension for F1 Replay's `.f1r` race replay files.
 - **Legacy f1r.v1 JSON files** open in the same preview with a note on converting them. **Open as text** shows the JSON with syntax highlighting.
 - **The F1 Replay file icon** for `.f1r` files.
 
-The preview never writes to the file. It reads the manifest and checks hashes, but it does not validate the data values; use `f1r.read_document()` or `import_f1r()` for that. The format is described in `f1_replay/docs/F1R_FORMAT.md`.
+The preview never writes to the file. It reads the manifest and checks hashes, but it does not validate the data values; use `f1r.read_document()` or `import_f1r()` for that. The channels are listed in the `f1r` package README (`f1_replay/packages/f1r/README.md`).
 
 To view a file as raw text instead, right-click it and choose **Open With… → Text Editor**.
 

@@ -24,12 +24,15 @@ You need Python 3.12 or newer and git. From a clone of your fork:
 ```powershell
 cd f1_replay
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e .\packages\f1r -e ".[dev]"
 .\.venv\Scripts\python.exe -m f1_replay
 ```
 
 On macOS or Linux, use `.venv/bin/python` instead of
 `.\.venv\Scripts\python.exe`.
+
+The app depends on the `f1r` package in `f1_replay/packages/f1r`, which is not on PyPI yet,
+so it is installed from the folder first.
 
 You do **not** need PostgreSQL or an F1 account to run the tests. They use
 fakes for both, and the one real-database test is skipped unless you enable

@@ -47,7 +47,7 @@ dist/
 *.pkg
 *.pyz
 
-#Random files
+# Random files
 page_1.png
 page_2.png
 page_3.png
@@ -57,3 +57,22 @@ page_6.png
 page_7.png
 Maths Functions.pdf
 Maths Functions.md  
+video-scripts.md
+f1_replay/export_british_gp.py
+f1_replay/export_full.py
+
+# Random folders
+/Imported Downloads
+
+# Built VS Code extension packages
+*.vsix
+
+# F1 Replay files are local data
+*.f1r
+
+# Coursework and working docs stay local. Only proposals and release notes
+# are kept on GitHub.
+/nea_docs/
+/f1_replay/docs/*
+!/f1_replay/docs/proposals/
+!/f1_replay/docs/releases/
