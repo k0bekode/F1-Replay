@@ -1,10 +1,10 @@
 {
-  "name": "Protect main and release branches",
+  "name": "Protect main, release and version branches",
   "target": "branch",
   "enforcement": "active",
   "conditions": {
     "ref_name": {
-      "include": ["~DEFAULT_BRANCH", "refs/heads/release/*"],
+      "include": ["~DEFAULT_BRANCH", "refs/heads/release/*", "refs/heads/vb/*", "refs/heads/v/*"],
       "exclude": []
     }
   },

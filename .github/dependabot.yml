@@ -1,0 +1,26 @@
+# Weekly pull requests to keep dependencies up to date. Security fixes are
+# raised straight away by Dependabot security updates, outside this schedule.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "pip"
+    directory: "/f1_replay"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pip"
+    directory: "/f1_replay/packages/f1r"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3

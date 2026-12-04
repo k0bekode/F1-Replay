@@ -148,13 +148,15 @@ release, when a beta becomes stable, and when an LTS line starts and ends.
 
 Two GitHub rulesets enforce this, and are kept in `.github/rulesets/`:
 
-- `protect-branches.json`: `main` and `release/*` cannot be deleted or
-  force-pushed, and changes need a pull request approved by a code owner.
+- `protect-branches.json`: `main`, `release/*` and the old-version branches
+  (`vb/*`, `v/*`) cannot be deleted or force-pushed, and changes need a pull
+  request approved by a code owner.
 - `protect-release-tags.json`: only maintainers can create, move or delete
   `v*` tags, so only maintainers can publish a release.
 
-Repository admins can bypass both. Rulesets only work on a public repository
-or with GitHub Pro. To turn them on, from the repository root:
+Repository admins can bypass both. Both are active on GitHub. After editing
+one of the files, update the live ruleset under **Settings > Rules >
+Rulesets**, or create them again on a new repository from the repository root:
 
 ```powershell
 gh api -X POST repos/k0bekode/F1-Replay/rulesets --input .github/rulesets/protect-branches.json
