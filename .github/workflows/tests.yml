@@ -25,11 +25,11 @@ jobs:
       run:
         working-directory: f1_replay
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Install local packages and test tools
@@ -75,8 +75,8 @@ jobs:
       F1_REPLAY_DB_USER: review
       F1_REPLAY_DB_PASSWORD: disposable-ci-password
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install packages
