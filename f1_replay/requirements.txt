@@ -1,7 +1,9 @@
+# Run from the f1_replay directory. Install the bundled f1r package first.
+-e ./packages/f1r
 fastf1>=3.9.2,<4
 numpy>=1.26
 opencv-python-headless>=4.10
-pillow>=12.0
+pillow>=13.0
 psycopg[binary]>=3.2,<4
 pygame-ce
 moderngl>=5.12,<6

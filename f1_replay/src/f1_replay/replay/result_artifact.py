@@ -11,6 +11,7 @@ from pathlib import Path
 import pickle
 
 from f1_replay.models.replay_loading import LoadedWeekendReplay
+from f1_replay.replay.authenticated_pickle import load_authenticated
 
 
 # 
@@ -42,10 +43,8 @@ def read_result(root: str, key: bytes, signature: str) -> LoadedWeekendReplay:
         raise ValueError("Invalid result path")
     if target.stat().st_size > MAX_ARTIFACT_BYTES:
         raise ValueError("Prepared replay exceeds the handoff size limit")
-    if not hmac.compare_digest(_signature(target, key), signature):
-        raise ValueError("Prepared replay authentication failed")
     with target.open("rb") as stream:
-        result = pickle.load(stream)
+        result = load_authenticated(stream, key, bytes.fromhex(signature), MAX_ARTIFACT_BYTES)
     if not isinstance(result, LoadedWeekendReplay):
         raise ValueError("Unexpected replay result type")
     # Dataclass validation is not run by pickle.

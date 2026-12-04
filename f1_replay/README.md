@@ -7,7 +7,7 @@ F1 Replay prepares recorded Formula 1 sessions and displays a controllable repla
 Open PowerShell and run:
 
 ```powershell
-Set-Location 'D:\Users\Kobbie\Documents\Education\Computer Science NEA\f1_replay'
+Set-Location ./f1_replay  # From the cloned repository root
 $env:PYTHONPATH = (Join-Path (Get-Location) 'src') + ';' + (Join-Path (Get-Location) 'packages\f1r\src')
 & '.\.venv\Scripts\python.exe' -m f1_replay
 ```

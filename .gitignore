@@ -76,3 +76,15 @@ f1_replay/export_full.py
 /f1_replay/docs/*
 !/f1_replay/docs/proposals/
 !/f1_replay/docs/releases/
+
+# Private runtime credentials and editor/tool state at any depth
+f1auth_token.json
+*.key
+*.pem
+.pgpass
+.vscode/
+.superpowers/
+.ruff_cache/
+
+# Coursework notes stay local
+/Maths Function.md

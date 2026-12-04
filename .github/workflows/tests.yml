@@ -1,0 +1,87 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+      PYGAME_HIDE_SUPPORT_PROMPT: '1'
+    defaults:
+      run:
+        working-directory: f1_replay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install local packages and test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ./packages/f1r -e ".[dev]" pip-audit
+      - name: Audit installed dependencies
+        run: python -m pip_audit --local --skip-editable
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Check syntax and undefined names
+        run: python -m ruff check src packages/f1r/src --select E9,F63,F7,F82
+      - name: Test app and standalone reader
+        run: python -m pytest tests packages/f1r/tests -q
+      - name: Generate synthetic extension fixtures
+        run: python tools/vscode-f1r/test/make_fixtures.py
+      - name: Test extension
+        working-directory: f1_replay/tools/vscode-f1r
+        run: node --test test/f1rReader.test.js test/render.test.js
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: review
+          POSTGRES_PASSWORD: disposable-ci-password
+          POSTGRES_DB: test_f1_replay_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U review -d test_f1_replay_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      F1_REPLAY_TEST_DATABASE: '1'
+      F1_REPLAY_DISPOSABLE_DATABASE: test_f1_replay_ci
+      F1_REPLAY_DB_HOST: localhost
+      F1_REPLAY_DB_PORT: '5432'
+      F1_REPLAY_DB_NAME: test_f1_replay_ci
+      F1_REPLAY_DB_USER: review
+      F1_REPLAY_DB_PASSWORD: disposable-ci-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install packages
+        working-directory: f1_replay
+        run: python -m pip install -e ./packages/f1r -e ".[dev]"
+      - name: Test PostgreSQL round trip and migrations
+        working-directory: f1_replay
+        run: python -m pytest tests/integration -q

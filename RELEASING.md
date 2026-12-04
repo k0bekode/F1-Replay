@@ -79,6 +79,19 @@ previous major becomes the LTS line (for example `1.4` when `2.0.0` ships).
 - It is supported for 6 months after the next major release, then ends.
 - There is at most one LTS line at a time.
 
+## Public-release checks
+
+Before changing repository visibility or publishing a desktop build:
+
+- Remove private coursework from every published branch and tag, not just the current tree. Keep a private backup and verify the rewritten remote before making it public.
+- Record the sources, redistribution permissions and required notices for bundled fonts, videos, artwork and car models in `f1_replay/ACKNOWLEDGEMENTS.md`.
+- Use a fresh environment, run the app and standalone-reader tests, extension tests, dependency audit, and the disposable PostgreSQL integration test.
+- Build from the reviewed revision. The executable workflow now requires the reusable Tests workflow to pass, including its dependency audit. Hosted workflow execution still needs verification after these changes are pushed.
+- Smoke-test the packaged application on each advertised platform, including sign-in, a race load, replay controls, import/export, and save/reopen. Record failures and limitations before publication.
+- Keep the package copies of `f1_replay/LICENSE` and `f1_replay/NOTICE` synchronized with the repository-root originals.
+
+The Python application wheel does not include repository-level runtime artwork; use the full checkout or packaged desktop build to run the UI. The standalone `f1r` wheel does not need that artwork.
+
 ## Publishing a release (maintainers)
 
 1. Make sure the release meets the rules above.

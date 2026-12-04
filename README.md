@@ -156,7 +156,7 @@ Choose an event with qualifying data and select the qualifying replay option. Th
 
 ## File Structure
 
-The repository contains 1,395 tracked files. Expand a folder to see its contents.
+The repository contains 1,384 tracked files. Expand a folder to see its contents.
 
 **Root files**
 
@@ -166,7 +166,6 @@ CHANGELOG.md
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
 LICENSE
-Maths Function.md
 NOTICE
 README.md
 RELEASING.md
@@ -174,7 +173,7 @@ SECURITY.md
 ```
 
 <details>
-<summary><code>.github/</code> · 8 files</summary>
+<summary><code>.github/</code> · 9 files</summary>
 
 ```text
 .github/
@@ -186,19 +185,10 @@ SECURITY.md
 │   ├── protect-branches.json
 │   └── protect-release-tags.json
 ├── workflows/
-│   └── build-executables.yml
+│   ├── build-executables.yml
+│   └── tests.yml
 ├── CODEOWNERS
 └── PULL_REQUEST_TEMPLATE.md
-```
-
-</details>
-
-<details>
-<summary><code>.vscode/</code> · 1 files</summary>
-
-```text
-.vscode/
-└── settings.json
 ```
 
 </details>
@@ -1337,25 +1327,10 @@ database/
 </details>
 
 <details>
-<summary><code>f1_replay/</code> · 344 files</summary>
+<summary><code>f1_replay/</code> · 334 files</summary>
 
 ```text
 f1_replay/
-├── .vscode/
-│   └── settings.json
-├── artifacts/
-│   └── car-preview/
-│       ├── all-cars.jpg
-│       ├── audi-r26.png
-│       ├── bias.png
-│       ├── cadillac-mac-26.png
-│       ├── driver-view.png
-│       ├── ferrari-sf-26.png
-│       ├── mclaren-mcl40.png
-│       ├── mercedes-w17.png
-│       ├── redbull-rb22.png
-│       ├── wheel-animation-frame.png
-│       └── wheel-animation.gif
 ├── docs/
 │   ├── proposals/
 │   │   ├── F1R_FIELD_INVENTORY.md
@@ -1480,6 +1455,7 @@ f1_replay/
 │       │   │   ├── __init__.py
 │       │   │   └── live_sector_timing.py
 │       │   ├── __init__.py
+│       │   ├── authenticated_pickle.py
 │       │   ├── cache_security.py
 │       │   ├── commit_gate.py
 │       │   ├── driver_focus_controller.py
@@ -1625,6 +1601,7 @@ f1_replay/
 │   ├── unit/
 │   │   ├── f1r_v2_fixtures.py
 │   │   ├── test_app_settings.py
+│   │   ├── test_authenticated_pickle.py
 │   │   ├── test_back_button.py
 │   │   ├── test_boundary_builder.py
 │   │   ├── test_button.py
@@ -1725,12 +1702,12 @@ f1_replay/
 ├── .env.example
 ├── .gitignore
 ├── ACKNOWLEDGEMENTS.md
-├── export_british_gp.py
-├── export_full.py
 ├── f1_replay.spec
 ├── F1_REPLAY_EXPORT_CAPABILITIES.md
 ├── F1_REPLAY_LOADING_PIPELINE.md
 ├── F1_REPLAY_SYSTEM_ANALYSIS.md
+├── LICENSE
+├── NOTICE
 ├── pyproject.toml
 ├── README.md
 └── requirements.txt

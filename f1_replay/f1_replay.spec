@@ -11,13 +11,14 @@ migrations = project_root / "src" / "f1_replay" / "database" / "migrations"
 
 datas = [
     (str(assets), "assets"),
-    (str(data), "data"),
+    (str(data / "handmade" / "track data.json"), "data/handmade"),
     # SQL files are read with importlib.resources, which PyInstaller cannot
     # detect, so they are listed here explicitly.
     (str(migrations / "*.sql"), "f1_replay/database/migrations"),
     # The Apache-2.0 licence and notice must travel with every copy.
     (str(project_root.parent / "LICENSE"), "."),
     (str(project_root.parent / "NOTICE"), "."),
+    (str(project_root / "ACKNOWLEDGEMENTS.md"), "."),
 ]
 
 icon = None
