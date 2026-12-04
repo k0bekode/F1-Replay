@@ -8,4 +8,4 @@ psycopg[binary]>=3.2,<4
 pygame-ce
 moderngl>=5.12,<6
 trimesh>=4.12,<5
-pytest>=8.0
+pytest>=9.2.0
