@@ -1,6 +1,6 @@
 # Running F1 Replay
 
-F1 Replay prepares recorded Formula 1 sessions and displays a controllable replay with timing, driver information and circuit geometry. It can reuse sessions saved in PostgreSQL. Updated 4 December 2026. The current build is vb1.0.3 Hamilton.
+F1 Replay prepares recorded Formula 1 sessions and displays a controllable replay with timing, driver information and circuit geometry. It can reuse sessions saved in PostgreSQL. Updated 4 December 2026. The current build is vb1.3.1 Hamilton.
 
 ## Run the existing installation
 

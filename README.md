@@ -60,15 +60,41 @@ See the [loading pipeline](f1_replay/F1_REPLAY_LOADING_PIPELINE.md) and [system 
 
 ## Beta builds
 
-Three beta builds are on the [Releases page](https://github.com/k0bekode/F1-Replay/releases), each named after a great Formula 1 debut:
+The beta builds are on the [Releases page](https://github.com/k0bekode/F1-Replay/releases), each named after a great Formula 1 debut:
 
 | Build | Name | What it adds |
 |---|---|---|
-| [vb1.0.1](f1_replay/docs/releases/vb1.0.1.md) | Farina | The core replay, plus the build name in the menu and Settings → About |
-| [vb1.0.2](f1_replay/docs/releases/vb1.0.2.md) | Villeneuve | `.f1r` v2: replay files about 36× smaller and 3.5× faster to load |
-| [vb1.0.3](f1_replay/docs/releases/vb1.0.3.md) | Hamilton | `import f1r`, saved-race search and statistics, and a Send feedback button |
+| [vb1.1.0](f1_replay/docs/releases/vb1.1.0.md) | Farina | The core replay, plus the build name in the menu and Settings → About |
+| [vb1.2.0](f1_replay/docs/releases/vb1.2.0.md) | Villeneuve | `.f1r` v2: replay files about 36× smaller and 3.5× faster to load |
+| [vb1.3.0](f1_replay/docs/releases/vb1.3.0.md) | Hamilton | `import f1r`, saved-race search and statistics, and a Send feedback button |
+| [vb1.3.1](f1_replay/docs/releases/vb1.3.1.md) | Hamilton | How to open the unsigned builds on macOS and Windows |
 
-Each release has Windows, macOS and Linux downloads. The builds are not code-signed, so Windows and macOS warn the first time you open them. Feedback goes through the [beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSf09BTSeoq_Qb0ib8zTi19JoWhPaWUGei8m2_IYtSVQN3rVcA/viewform), which also opens from **Settings → About → Send feedback**.
+Each release has Windows, macOS and Linux downloads. Feedback goes through the [beta feedback form](https://docs.google.com/forms/d/e/1FAIpQLSf09BTSeoq_Qb0ib8zTi19JoWhPaWUGei8m2_IYtSVQN3rVcA/viewform), which also opens from **Settings → About → Send feedback**.
+
+## Opening the app
+
+F1 Replay is a free student project, so the builds are not code-signed. Apple and Windows warn about apps from developers they have not verified. You only need these steps the first time you open each download.
+
+### macOS
+
+1. Unzip `F1-Replay-macOS.zip` and drag **F1-Replay.app** into **Applications**.
+2. Double-click it. macOS says it cannot check the app; click **Done** (or **OK**).
+3. Open **System Settings → Privacy & Security**, scroll down to the message about F1-Replay and click **Open Anyway**. Enter your password if asked, then click **Open Anyway** again.
+
+If macOS says the app **"is damaged and can't be opened"**, open **Terminal** and run the command below, then open the app again. It removes the download quarantine flag; it does not change the app.
+
+```
+xattr -dr com.apple.quarantine /Applications/F1-Replay.app
+```
+
+### Windows
+
+1. Unzip `F1-Replay-Windows.zip` (right-click → **Extract All**). Do not run it from inside the zip.
+2. Open the `F1 Replay` folder and run `F1-Replay.exe`. If **Windows protected your PC** appears, click **More info**, then **Run anyway**.
+
+### Linux
+
+Extract `F1-Replay-Linux.tar.gz` and run `F1 Replay/F1-Replay`. No extra steps are needed.
 
 ## Use replays in your own Python
 
@@ -1338,12 +1364,13 @@ f1_replay/
 │   │   └── F1R_V2_PLAN.md
 │   └── releases/
 │       ├── banners/
-│       │   ├── vb1.0.1-farina.webp
-│       │   ├── vb1.0.2-villeneuve.webp
-│       │   └── vb1.0.3-hamilton.webp
-│       ├── vb1.0.1.md
-│       ├── vb1.0.2.md
-│       └── vb1.0.3.md
+│       │   ├── vb1.1.0-farina.webp
+│       │   ├── vb1.2.0-villeneuve.webp
+│       │   └── vb1.3.0-hamilton.webp
+│       ├── vb1.1.0.md
+│       ├── vb1.2.0.md
+│       ├── vb1.3.0.md
+│       └── vb1.3.1.md
 ├── packages/
 │   └── f1r/
 │       ├── src/

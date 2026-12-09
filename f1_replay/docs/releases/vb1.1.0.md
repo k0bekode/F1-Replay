@@ -1,6 +1,6 @@
-![F1 Replay vb1.0.1 Farina](https://github.com/k0bekode/F1-Replay/blob/main/f1_replay/docs/releases/banners/vb1.0.1-farina.webp?raw=true)
+![F1 Replay vb1.1.0 Farina](https://github.com/k0bekode/F1-Replay/blob/main/f1_replay/docs/releases/banners/vb1.1.0-farina.webp?raw=true)
 
-# vb1.0.1 · Farina: the foundation
+# vb1.1.0 · Farina: the foundation
 
 The first of three betas released together. Farina is the core of F1 Replay, made solid: load a race, watch every car on the track map, and follow the timing tower lap by lap. If you only test one build, test this one, because the next two build on it.
 
@@ -22,9 +22,9 @@ The first of three betas released together. Farina is the core of F1 Replay, mad
 
 | System | File | How to open |
 |---|---|---|
-| Windows | `F1-Replay-Windows.zip` | Unzip, then run `F1 Replay.exe` |
-| macOS | `F1-Replay-macOS.zip` | Unzip, then right-click **F1-Replay.app** → **Open** |
-| Linux | `F1-Replay-Linux.tar.gz` | Extract, then run `F1 Replay` |
+| Windows | `F1-Replay-Windows.zip` | Unzip, run `F1 Replay\F1-Replay.exe`, then **More info → Run anyway** |
+| macOS | `F1-Replay-macOS.zip` | Unzip, then follow [Opening the app on macOS](https://github.com/k0bekode/F1-Replay#opening-the-app) |
+| Linux | `F1-Replay-Linux.tar.gz` | Extract, then run `F1 Replay/F1-Replay` |
 
 The builds are not code-signed, so Windows and macOS warn the first time you open them. On Windows choose **More info → Run anyway**.
 

@@ -50,11 +50,12 @@ def test_current_version_has_a_valid_release_tag() -> None:
 @pytest.mark.parametrize(
     ("version", "nickname"),
     [
-        ("1.0.1b1", "Farina"),
-        ("1.0.2b1", "Villeneuve"),
-        ("1.0.2b2", "Villeneuve"),  # every beta of a release shares its name
-        ("1.0.3b1", "Hamilton"),
-        ("1.0.3", "Hamilton"),
+        ("1.1.0b1", "Farina"),
+        ("1.2.0b1", "Villeneuve"),
+        ("1.2.0b2", "Villeneuve"),  # every beta of a release shares its name
+        ("1.3.0b1", "Hamilton"),
+        ("1.3.0", "Hamilton"),
+        ("1.3.1b1", "Hamilton"),  # a patch keeps its minor release's name
     ],
 )
 def test_build_name_gives_each_release_its_nickname(version: str, nickname: str) -> None:

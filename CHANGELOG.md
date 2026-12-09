@@ -11,14 +11,30 @@ release workflow copies that section into the GitHub release notes.
 
 ## [Unreleased]
 
+## [vb1.3.1] - 2026-12-09
+
+Hamilton. Release notes: `f1_replay/docs/releases/vb1.3.1.md`.
+
 ### Changed
+- The betas are renumbered as minor versions: vb1.0.1, vb1.0.2 and vb1.0.3
+  are now vb1.1.0 Farina, vb1.2.0 Villeneuve and vb1.3.0 Hamilton. Their
+  release notes, banners and build names moved with them. A patch keeps the
+  build name of its minor release, so vb1.3.1 is still Hamilton.
+- The README and every release explain how to open the unsigned builds:
+  **Open Anyway** in macOS Privacy & Security (or clearing the download
+  quarantine), and **More info → Run anyway** on Windows.
 - Working docs and the NEA write-up are no longer tracked; only
   `f1_replay/docs/proposals` and `f1_replay/docs/releases` stay in the repository.
   Acknowledgements moved to `f1_replay/ACKNOWLEDGEMENTS.md`.
 
-## [vb1.0.3] - 2026-12-04
+### Fixed
+- The download tables named the Windows program `F1 Replay.exe`; it is
+  `F1-Replay.exe` inside the `F1 Replay` folder. macOS no longer opens
+  unsigned apps from right-click → Open, so that step was replaced.
 
-Hamilton. Release notes: `f1_replay/docs/releases/vb1.0.3.md`.
+## [vb1.3.0] - 2026-12-04
+
+Hamilton. Release notes: `f1_replay/docs/releases/vb1.3.0.md`.
 
 ### Added
 - `import f1r`: `f1r.load` and `f1r.save`, with `Replay`, `Session` and
@@ -41,9 +57,9 @@ Hamilton. Release notes: `f1_replay/docs/releases/vb1.0.3.md`.
 - A document returned by `f1r.read_document` could not be written again.
 - Two track geometry tests failed under pytest 9.
 
-## [vb1.0.2] - 2026-12-04
+## [vb1.2.0] - 2026-12-04
 
-Villeneuve. Release notes: `f1_replay/docs/releases/vb1.0.2.md`.
+Villeneuve. Release notes: `f1_replay/docs/releases/vb1.2.0.md`.
 
 ### Added
 - `.f1r` v2 format (`f1r.v2`). A v2 file is a ZIP package with a JSON manifest and
@@ -65,9 +81,9 @@ Villeneuve. Release notes: `f1_replay/docs/releases/vb1.0.2.md`.
   `event=(season, round_number, event_name)` instead of assuming 2026, round 1.
   `import_f1r` detects v2 automatically and still imports v1 files unchanged.
 
-## [vb1.0.1] - 2026-12-04
+## [vb1.1.0] - 2026-12-04
 
-Farina. Release notes: `f1_replay/docs/releases/vb1.0.1.md`.
+Farina. Release notes: `f1_replay/docs/releases/vb1.1.0.md`.
 
 ### Added
 - Build nicknames: the main menu and **Settings → About** show the build's

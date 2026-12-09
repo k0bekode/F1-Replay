@@ -1,6 +1,6 @@
-![F1 Replay vb1.0.2 Villeneuve](https://github.com/k0bekode/F1-Replay/blob/main/f1_replay/docs/releases/banners/vb1.0.2-villeneuve.webp?raw=true)
+![F1 Replay vb1.2.0 Villeneuve](https://github.com/k0bekode/F1-Replay/blob/main/f1_replay/docs/releases/banners/vb1.2.0-villeneuve.webp?raw=true)
 
-# vb1.0.2 · Villeneuve: raw speed
+# vb1.2.0 · Villeneuve: raw speed
 
 Everything in Farina, plus a completely new replay file format. Villeneuve is about speed: replay files are now a fraction of the size and open much faster.
 
@@ -15,7 +15,7 @@ Everything in Farina, plus a completely new replay file format. Villeneuve is ab
 ## What to test
 1. Load a race and export it as `.f1r`. How big is the file?
 2. Import that file again. Does it replay exactly the same?
-3. Import an `.f1r` file from vb1.0.0 or vb1.0.1. Does it still open?
+3. Import an `.f1r` file from vb1.0.0 or vb1.1.0. Does it still open?
 4. Try importing a file that isn't `.f1r`, or a broken one. Is the error message clear?
 
 **Replay keys:** Space play/pause · ←/→ step 5 s · Home reset · 1/2/3/4 speed 0.5×/1×/2×/4× · T gap/interval · D Driver View · P pause menu
@@ -24,9 +24,9 @@ Everything in Farina, plus a completely new replay file format. Villeneuve is ab
 
 | System | File | How to open |
 |---|---|---|
-| Windows | `F1-Replay-Windows.zip` | Unzip, then run `F1 Replay.exe` |
-| macOS | `F1-Replay-macOS.zip` | Unzip, then right-click **F1-Replay.app** → **Open** |
-| Linux | `F1-Replay-Linux.tar.gz` | Extract, then run `F1 Replay` |
+| Windows | `F1-Replay-Windows.zip` | Unzip, run `F1 Replay\F1-Replay.exe`, then **More info → Run anyway** |
+| macOS | `F1-Replay-macOS.zip` | Unzip, then follow [Opening the app on macOS](https://github.com/k0bekode/F1-Replay#opening-the-app) |
+| Linux | `F1-Replay-Linux.tar.gz` | Extract, then run `F1 Replay/F1-Replay` |
 
 The builds are not code-signed, so Windows and macOS warn the first time you open them. On Windows choose **More info → Run anyway**.
 

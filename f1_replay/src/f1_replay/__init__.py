@@ -12,7 +12,7 @@ from typing import NamedTuple
 #
 # Betas are written "1.1.0b1" here because Python packaging requires that
 # form; release_tag() turns it into the project's vb tag.
-__version__ = "1.0.3b1"
+__version__ = "1.3.1b1"
 
 # True only on a release/<major>.<minor> branch chosen for long-term support.
 # The app then shows "LTS v1.0.4" instead of "v1.0.4". The git tag itself
@@ -60,15 +60,15 @@ class BuildName(NamedTuple):
 
 
 # Each beta release is named after one of the best debuts in F1 history.
-# Keyed by the release number without the beta suffix, so every beta of
-# 1.0.2 (vb1.0.2, vb1.0.2.2, ...) shares the name Villeneuve.
+# Keyed by MAJOR.MINOR.0: every beta of 1.2.0 (vb1.2.0, vb1.2.0.2, ...) is
+# Villeneuve, and a patch such as vb1.3.1 keeps the name of vb1.3.0.
 BUILD_NAMES: dict[str, BuildName] = {
     # Giuseppe Farina won the first World Championship race (Silverstone 1950).
-    "1.0.1": BuildName("Farina", (214, 32, 48)),       # Alfa Romeo red
+    "1.1.0": BuildName("Farina", (214, 32, 48)),       # Alfa Romeo red
     # Jacques Villeneuve took pole on his debut (Australia 1996).
-    "1.0.2": BuildName("Villeneuve", (72, 140, 255)),  # Williams blue
+    "1.2.0": BuildName("Villeneuve", (72, 140, 255)),  # Williams blue
     # Lewis Hamilton finished on the podium in his first nine races (2007).
-    "1.0.3": BuildName("Hamilton", (200, 206, 214)),   # McLaren silver
+    "1.3.0": BuildName("Hamilton", (200, 206, 214)),   # McLaren silver
 }
 
 
@@ -80,4 +80,5 @@ def build_name(version: str = __version__) -> BuildName | None:
         raise ValueError(
             f"Version {version!r} must look like 1.1.0 (stable) or 1.1.0b1 (beta)."
         )
-    return BUILD_NAMES.get(match.group(1))
+    major, minor, _patch = match.group(1).split(".")
+    return BUILD_NAMES.get(f"{major}.{minor}.0")

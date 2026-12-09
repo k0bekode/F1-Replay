@@ -140,6 +140,11 @@ jobs:
           cat >> release-notes.md <<'NOTICE'
 
           ---
+          **Opening the app:** the builds are not code-signed. On macOS, open
+          the app once, then choose **Open Anyway** in System Settings →
+          Privacy & Security. On Windows, click **More info → Run anyway**.
+          Full steps: https://github.com/k0bekode/F1-Replay#opening-the-app
+
           F1 Replay is an independent, non-commercial educational project, not
           affiliated with Formula 1, the FIA or F1 TV. Race data comes through
           FastF1, needs your own F1 TV subscription, and is for personal,

@@ -121,7 +121,7 @@ gh release edit vb1.1.0 --notes-file f1_replay/docs/releases/vb1.1.0.md
 ### Keeping old versions
 
 Before `__version__` moves on, the commit of the version being replaced gets a
-branch named `vb/X.Y.Z` (or `v/X.Y.Z` for stable), for example `vb/1.0.2`.
+branch named `vb/X.Y.Z` (or `v/X.Y.Z` for stable), for example `vb/1.2.0`.
 `main` always holds the newest version. The slash keeps branch names apart from
 the `vbX.Y.Z` tags.
 
@@ -129,8 +129,8 @@ the `vbX.Y.Z` tags.
 
 Betas can have a nickname and colour, set in `BUILD_NAMES` in
 `src/f1_replay/__init__.py`. The main menu and **Settings → About** show it
-next to the version. The 1.0 betas are vb1.0.1 Farina, vb1.0.2 Villeneuve and
-vb1.0.3 Hamilton.
+next to the version. The betas so far are vb1.1.0 Farina, vb1.2.0 Villeneuve and
+vb1.3.0 Hamilton.
 
 For an LTS release, push the branch instead of `main`:
 

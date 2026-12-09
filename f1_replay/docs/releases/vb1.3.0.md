@@ -1,6 +1,6 @@
-![F1 Replay vb1.0.3 Hamilton](https://github.com/k0bekode/F1-Replay/blob/main/f1_replay/docs/releases/banners/vb1.0.3-hamilton.webp?raw=true)
+![F1 Replay vb1.3.0 Hamilton](https://github.com/k0bekode/F1-Replay/blob/main/f1_replay/docs/releases/banners/vb1.3.0-hamilton.webp?raw=true)
 
-# vb1.0.3 · Hamilton: consistency
+# vb1.3.0 · Hamilton: consistency
 
 Everything in Farina and Villeneuve, finished and polished. Hamilton is the most complete build: replay files you can use in your own code, searchable saved races, race statistics, and feedback from inside the app.
 
@@ -35,9 +35,9 @@ Everything in Farina and Villeneuve, finished and polished. Hamilton is the most
 
 | System | File | How to open |
 |---|---|---|
-| Windows | `F1-Replay-Windows.zip` | Unzip, then run `F1 Replay.exe` |
-| macOS | `F1-Replay-macOS.zip` | Unzip, then right-click **F1-Replay.app** → **Open** |
-| Linux | `F1-Replay-Linux.tar.gz` | Extract, then run `F1 Replay` |
+| Windows | `F1-Replay-Windows.zip` | Unzip, run `F1 Replay\F1-Replay.exe`, then **More info → Run anyway** |
+| macOS | `F1-Replay-macOS.zip` | Unzip, then follow [Opening the app on macOS](https://github.com/k0bekode/F1-Replay#opening-the-app) |
+| Linux | `F1-Replay-Linux.tar.gz` | Extract, then run `F1 Replay/F1-Replay` |
 
 The builds are not code-signed, so Windows and macOS warn the first time you open them. On Windows choose **More info → Run anyway**.
 
