@@ -16,7 +16,7 @@ dependencies = [
     "numpy>=1.26",
     "opencv-python-headless>=4.10",
     "pillow>=13.0",
-    "psycopg[binary]>=3.2,<4",
+    "psycopg[binary]>=3.3.10,<4",
     "pygame-ce",
     "moderngl>=5.12,<6",
     "trimesh>=5.2.2,<6",
