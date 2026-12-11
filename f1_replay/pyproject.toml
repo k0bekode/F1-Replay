@@ -18,7 +18,7 @@ dependencies = [
     "pillow>=13.0",
     "psycopg[binary]>=3.2,<4",
     "pygame-ce",
-    "moderngl>=5.12,<6",
+    "moderngl>=5.13.0,<6",
     "trimesh>=5.2.2,<6",
 ]
 
